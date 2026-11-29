@@ -77,9 +77,6 @@
       .concat(lj.filter(function (j) { return !j.jobOfWeek && j.category === 'marketing'; }).slice(0, 2))
       .concat(lj.filter(function (j) { return j.category === 'communications'; }).slice(0, 2));
     set('top-jobs', top.map(function (j) { return card(j, { showCategory: true }); }).join(''));
-    set('latest-issue',
-      '<a class="issue-link" href="/issues/' + L.date + '"><span class="issue-date">' + fmtDate(L.date) + '</span>' +
-      '<strong>' + esc(L.title) + '</strong><span class="more">Read this issue →</span></a>');
   }
 
   /* Jobs */
@@ -112,28 +109,13 @@
     render();
   }
 
-  /* Issues archive */
-  if (page === 'issues') {
-    set('issue-list', D.ISSUES.map(function (i) {
-      var count = jobsOf(i.n).filter(function (j) { return j.category !== 'also'; }).length;
-      return '<a class="issue-link" href="/issues/' + i.date + '"><span class="issue-date">' + fmtDate(i.date) + ' · ' + count + ' jobs</span>' +
-        '<strong>' + esc(i.title) + '</strong><span class="more">Read this issue →</span></a>';
-    }).join(''));
-  }
-
   /* Single issue */
   if (page === 'issue') {
     var m = location.pathname.match(/issues\/(\d{4}-\d{2}-\d{2})/) || location.search.match(/d=(\d{4}-\d{2}-\d{2})/);
     var d = m ? m[1] : (latest() && latest().date);
-    /* A direct link works from the send date (Tuesday). Until its web date (Friday)
-       the issue is not listed anywhere and asks search engines not to index it. */
+    /* A direct link works from the send date (Tuesday). Issue pages are never listed and carry noindex in issue.html. */
     var I = RAW.ISSUES.filter(function (i) { return i.date === d && i.date <= todayStr(); })[0];
-    if (!I) { set('issue', '<p>This issue does not exist. <a href="/issues">Back to all issues</a></p>'); return; }
-    if (webFrom(I) > todayStr()) {
-      var robots = document.createElement('meta');
-      robots.name = 'robots'; robots.content = 'noindex';
-      document.head.appendChild(robots);
-    }
+    if (!I) { set('issue', '<p>This issue does not exist. <a href="/jobs">Back to open jobs</a></p>'); return; }
     document.title = I.title + ' · Remote Impact Jobs';
     var n = I.n, J = RAW.JOBS.filter(function (j) { return j.issue === n; });
     var w = J.filter(function (j) { return j.jobOfWeek; });
