@@ -253,6 +253,10 @@ main.wrap { padding-top: 72px; }
   .job h3, .issue h3 { font-size: 1.25rem; }
 }
 
+/* Jobs page uses the issue-page look: area headings with a teal rule */
+#job-list .issue h2 { margin-top: 40px; }
+#job-list .issue:first-child h2 { margin-top: 8px; }
+
 /* Support (28.11.2026) */
 .support-box { margin-top: 56px; }
 .support-box .small { margin-top: 10px; color: var(--muted, #5b6b69); }
