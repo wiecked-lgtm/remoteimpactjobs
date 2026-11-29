@@ -252,3 +252,7 @@ main.wrap { padding-top: 72px; }
   .section-title { font-size: 1.7rem; }
   .job h3, .issue h3 { font-size: 1.25rem; }
 }
+
+/* Jobs page uses the issue-page look: area headings with a teal rule */
+#job-list .issue h2 { margin-top: 40px; }
+#job-list .issue:first-child h2 { margin-top: 8px; }

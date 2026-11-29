@@ -98,8 +98,15 @@
         return (!c || j.category === c) && (!f || j.field === f) && (!noUk || !j.ukPermit);
       });
       set('job-count', list.length + (list.length === 1 ? ' open job' : ' open jobs'));
-      set('job-list', list.length ? list.map(function (j) { return card(j, { showCategory: true }); }).join('')
-        : '<p class="empty">No jobs found. Change the filters.</p>');
+      /* Same look as an issue page: one heading per area, then the cards */
+      var groups = [['marketing', 'Marketing'], ['communications', 'Communications'], ['also', 'Also worth a look']];
+      var html = groups.map(function (g) {
+        var items = list.filter(function (j) { return j.category === g[0]; });
+        if (!items.length) return '';
+        return '<div class="issue"><h2>' + g[1] + '</h2></div>' +
+          (g[0] === 'also' ? '<ul class="hybrid">' + items.map(alsoItem).join('') + '</ul>' : items.map(function (j) { return card(j); }).join(''));
+      }).join('');
+      set('job-list', list.length ? html : '<p class="empty">No jobs found. Change the filters.</p>');
     }
     ['f-cat', 'f-field', 'f-uk'].forEach(function (id) { document.getElementById(id).addEventListener('change', render); });
     render();
