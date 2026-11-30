@@ -4,7 +4,7 @@
   category: "marketing" | "communications" | "also"
   deadline: "YYYY-MM-DD" (job disappears from /jobs after this day) or null for rolling / no deadline
   ukPermit: true adds "UK work permit required"
-  Embargo: an issue and its jobs appear on the site on the Friday after "date" (date + 3 days).
+  Embargo: an issue and its jobs appear on the site on the Thursday after "date" (date + 2 days).
   To show it on another day, add webFrom: "YYYY-MM-DD" to the issue.
 */
 window.RIJ = {
