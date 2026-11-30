@@ -334,3 +334,8 @@ body:not([data-page="home"]) .page-head p { margin-top: 10px; }
 .btn-teal { background-image: linear-gradient(180deg, #3d8780 0%, #357771 100%); box-shadow: 0 2px 0 rgba(29,43,42,.18), 0 6px 14px rgba(53,119,113,.22); }
 .btn-teal:hover { background-image: linear-gradient(180deg, #357771 0%, #2d6a64 100%); }
 @media (prefers-reduced-motion: reduce) { .btn { transition: none; } .btn:hover { transform: none; } }
+
+/* Calmer footer: no yellow underlines, softer mesh */
+.footer a { text-decoration: none; }
+.footer a:not(.btn):hover { text-decoration: underline; text-decoration-color: rgba(255,255,255,.7); text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.footer::before { background-image: radial-gradient(60% 140% at 6% 0%, #3f8179 0%, rgba(63,129,121,0) 62%), radial-gradient(55% 120% at 96% 8%, #2d6b65 0%, rgba(45,107,101,0) 66%), radial-gradient(50% 110% at 28% 118%, #275f59 0%, rgba(39,95,89,0) 70%); }
