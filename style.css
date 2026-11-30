@@ -263,3 +263,56 @@ main.wrap { padding-top: 72px; }
 .links .nav-support { color: #fff; }
 .links .nav-support:hover { color: var(--yellow); }
 @media (max-width: 420px) { .links { gap: 12px; } .links a { font-size: 0.95rem; } }
+
+/* Home: calmer hero (30.11.2026). Teal band only for headline, sign-up card on white, yellow as accent */
+body[data-page="home"] .hero { padding: 32px 0 64px; }
+body[data-page="home"] .hero h1 { font-size: 2.6rem; line-height: 1.12; max-width: 720px; margin: 0 0 14px; }
+body[data-page="home"] .hero .claim { font-size: 1.05rem; font-weight: 400; letter-spacing: 0; text-transform: none; color: #e4efee; margin: 0; }
+.home-signup { position: relative; margin-top: -36px; max-width: 1040px; }
+.home-signup .signup-card {
+  max-width: 720px; background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--yellow);
+  border-radius: 8px; padding: 22px 24px; box-shadow: 0 6px 20px rgba(29,43,42,.08);
+  display: flex; align-items: center; justify-content: space-between; gap: 20px;
+}
+.home-signup .signup-card p { margin: 0; color: var(--ink); }
+.home-signup .signup-card .btn { flex-shrink: 0; }
+.home-signup .proof { max-width: 720px; margin: 16px 0 0; font-size: .9rem; color: var(--muted); }
+body[data-page="home"] main.wrap { padding-top: 48px; }
+@media (max-width: 620px) {
+  body[data-page="home"] .hero { padding: 20px 0 56px; }
+  body[data-page="home"] .hero h1 { font-size: 1.75rem; }
+  .home-signup { margin-top: -32px; }
+  .home-signup .signup-card { flex-direction: column; align-items: stretch; gap: 16px; padding: 20px; }
+  .home-signup .signup-card .btn { text-align: center; }
+}
+.home-signup .signup-card p span { display: block; }
+.home-signup .signup-card p span:first-child { font-weight: 600; }
+body[data-page="home"] .hero h1 { text-wrap: balance; }
+@media (max-width: 620px) { body[data-page="home"] .hero h1 { font-size: 1.9rem; line-height: 1.15; } }
+/* Home sign-up: proof line inside the card */
+.home-signup .signup-card { display: block; }
+.home-signup .signup-row { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.home-signup .signup-card .proof { max-width: none; margin: 16px 0 0; padding-top: 14px; border-top: 1px solid var(--line); font-size: .9rem; color: var(--muted); }
+@media (max-width: 620px) {
+  .home-signup .signup-row { flex-direction: column; align-items: stretch; gap: 16px; }
+}
+
+/* Lighter header (30.11.2026): Juniper only in the slim nav bar and footer, hero and page heads on white */
+.topnav { border-bottom: 4px solid var(--yellow); }
+.nav-inner { padding-top: 14px; padding-bottom: 14px; }
+.hero, .page-head { background: #fff; color: var(--ink); }
+.hero h1, .page-head h1 { color: var(--ink); }
+.page-head p { color: var(--muted); }
+.page-head .eyebrow { color: var(--teal); }
+.page-head .issue-date { color: var(--muted); }
+body[data-page="home"] .hero { padding: 48px 0 40px; }
+body[data-page="home"] .hero .claim { color: var(--teal); font-size: 1.1rem; font-weight: 500; }
+.page-head { padding: 40px 0 8px; }
+.home-signup { margin-top: 0; }
+.home-signup .signup-card { background: #f3f8f7; box-shadow: none; border: 1px solid var(--line); border-top: 4px solid var(--yellow); }
+body[data-page="home"] main.wrap { padding-top: 40px; }
+@media (max-width: 620px) {
+  body[data-page="home"] .hero { padding: 28px 0 28px; }
+  .home-signup { margin-top: 0; }
+  .nav-inner { padding-top: 10px; padding-bottom: 10px; }
+}
