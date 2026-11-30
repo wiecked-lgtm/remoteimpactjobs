@@ -1,11 +1,11 @@
 /* Renders jobs and issues from data.js. No build step needed. */
 (function () {
   var RAW = window.RIJ || { ISSUES: [], JOBS: [] };
-  /* Embargo: a new issue goes online on the Friday after it is sent (send date + 3 days),
+  /* Embargo: a new issue goes online on the Thursday after it is sent (send date + 2 days),
      unless the issue sets its own "webFrom": "YYYY-MM-DD". */
   function webFrom(i) {
     if (i.webFrom) return i.webFrom;
-    var d = new Date(i.date + 'T00:00:00'); d.setDate(d.getDate() + 3);
+    var d = new Date(i.date + 'T00:00:00'); d.setDate(d.getDate() + 2);
     return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
   }
   function todayStr() {
