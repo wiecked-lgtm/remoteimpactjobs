@@ -122,6 +122,8 @@
     var mk = J.filter(function (j) { return j.category === 'marketing' && !j.jobOfWeek; });
     var cm = J.filter(function (j) { return j.category === 'communications' && !j.jobOfWeek; });
     var al = J.filter(function (j) { return j.category === 'also'; });
+    /* "Still open from last week": jobs that belong to an earlier issue, shown here by URL (no duplicate entries in JOBS) */
+    var so = (I.stillOpen || []).map(function (u) { return RAW.JOBS.filter(function (j) { return j.url === u; })[0]; }).filter(Boolean);
     var line = '<img class="divider" src="/assets/dashed-line.png" alt="" aria-hidden="true">';
     set('issue-head', '<p class="eyebrow">Weekly issue</p><h1 class="issue-title">' + esc(I.title) + '</h1><p class="issue-date">' + fmtDate(I.date) + '</p><p class="issue-note">This issue was sent out to subscribers on Tuesday. The jobs are published on the website from Thursday.</p>');
     set('issue',
@@ -129,6 +131,7 @@
       w.map(jotw).join('') +
       (mk.length ? '<h2 id="marketing">Marketing</h2>' + mk.map(function (j) { return card(j); }).join('') : '') +
       (cm.length ? line + '<h2 id="communications">Communications</h2>' + cm.map(function (j) { return card(j); }).join('') : '') +
+      (so.length ? line + '<h2>Still open from last week</h2>' + so.map(function (j) { return card(j); }).join('') : '') +
       (I.practice ? line + '<h2>' + esc(I.practice.title) + '</h2>' + I.practice.html : '') +
       (al.length ? '<h2>' + esc(I.alsoTitle || 'Also worth a look') + '</h2><ul class="hybrid">' + al.map(alsoItem).join('') + '</ul>' : '') +
       document.getElementById('nectar-tpl').innerHTML +
