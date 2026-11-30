@@ -123,7 +123,7 @@
     var cm = J.filter(function (j) { return j.category === 'communications' && !j.jobOfWeek; });
     var al = J.filter(function (j) { return j.category === 'also'; });
     var line = '<img class="divider" src="/assets/dashed-line.png" alt="" aria-hidden="true">';
-    set('issue-head', '<p class="eyebrow">Weekly issue</p><h1 class="issue-title">' + esc(I.title) + '</h1><p class="issue-date">' + fmtDate(I.date) + '</p>');
+    set('issue-head', '<p class="eyebrow">Weekly issue</p><h1 class="issue-title">' + esc(I.title) + '</h1><p class="issue-date">' + fmtDate(I.date) + '</p><p class="issue-note">This issue was sent out to subscribers on Tuesday. The jobs are published on the website from Thursday.</p>');
     set('issue',
       I.intro +
       w.map(jotw).join('') +
