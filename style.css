@@ -353,3 +353,7 @@ body:not([data-page="home"]) .page-head p { margin-top: 10px; }
 .offer p{margin:0;font-size:.97rem}
 .steps{padding-left:1.3rem}.steps li{margin:6px 0}
 @media (max-width:640px){.offer-grid{grid-template-columns:1fr}}
+
+/* Check-your-inbox help note */
+.help-note { font-size: 15px; line-height: 1.4; color: #4A5958; margin-top: 28px; }
+.help-note a { color: #357771; text-decoration: underline; }
