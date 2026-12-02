@@ -42,13 +42,17 @@
     return ' data-job="1" data-job-org="' + esc(j.org) + '" data-job-title="' + esc(j.title) + '" data-job-category="' + esc(j.category) +
       '" data-issue-date="' + esc(issueDate(j.issue)) + '" data-featured="' + (j.featured ? 'yes' : 'no') + '"';
   }
+  /* Title links to the same URL as "View the role" (same tab behaviour, same job_click data) */
+  function titleLink(j) {
+    return isOpen(j) ? '<a class="job-title" href="' + esc(j.url) + '" target="_blank" rel="noopener"' + jobAttrs(j) + '>' + esc(j.title) + '</a>' : esc(j.title);
+  }
   function card(j, opts) {
     opts = opts || {};
     var closed = !isOpen(j);
     var cls = j.category === 'communications' ? 'cm' : 'mk';
     var tag = opts.showCategory ? '<span class="tag">' + esc(CAT_LABEL[j.category]) + '</span>' : '';
     return '<div class="job ' + cls + (closed ? ' closed' : '') + '">' + tag +
-      '<h3>' + esc(j.title) + '</h3>' +
+      '<h3>' + titleLink(j) + '</h3>' +
       '<p class="org">' + esc(j.org) + ' · ' + esc(j.field) + '</p>' +
       '<p class="meta">' + esc(j.meta) + (closed ? ' · <span class="closed-label">Closed</span>' : '') + '</p>' +
       (j.desc ? '<p>' + esc(j.desc) + '</p>' : '') +
@@ -57,7 +61,7 @@
   }
   function jotw(j) {
     return '<section class="jotw"><p class="eyebrow">Job of the week</p>' +
-      '<h3>' + esc(j.title) + '</h3>' +
+      '<h3>' + titleLink(j) + '</h3>' +
       '<p class="org">' + esc(j.org) + ' · ' + esc(j.field) + '</p>' +
       '<p class="meta">' + esc(CAT_LABEL[j.category]) + ' · ' + esc(j.meta) + '</p>' +
       '<p>' + esc(j.desc) + '</p>' +
@@ -65,7 +69,7 @@
       '</section>';
   }
   function alsoItem(j) {
-    return '<li><strong>' + esc(j.title) + '</strong> · ' + esc(j.org) + ' · ' + esc(j.meta) +
+    return '<li><strong>' + titleLink(j) + '</strong> · ' + esc(j.org) + ' · ' + esc(j.meta) +
       (isOpen(j) ? ' · <a href="' + esc(j.url) + '" target="_blank" rel="noopener"' + jobAttrs(j) + '>View</a>' : ' · <span class="closed-label">Closed</span>') + '</li>';
   }
   function set(id, html) { var el = document.getElementById(id); if (el) el.innerHTML = html; }

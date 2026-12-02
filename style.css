@@ -357,3 +357,8 @@ body:not([data-page="home"]) .page-head p { margin-top: 10px; }
 /* Check-your-inbox help note */
 .help-note { font-size: 15px; line-height: 1.4; color: #4A5958; margin-top: 28px; }
 .help-note a { color: #357771; text-decoration: underline; }
+
+/* Clickable job titles (2 Dec): look unchanged, Juniper on hover and keyboard focus */
+a.job-title, .job h3 a.job-title, .jotw h3 a.job-title { color: #1D2B2A; font-family: inherit; font-weight: inherit; font-size: inherit; text-decoration: none; }
+a.job-title:hover, a.job-title:focus-visible { color: #357771; }
+a.job-title:focus-visible { outline: 2px solid #357771; outline-offset: 3px; border-radius: 2px; }
