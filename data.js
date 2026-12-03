@@ -14,7 +14,7 @@ window.RIJ = {
       date: "2026-12-01",
       title: "21 remote impact jobs in marketing and communications",
       intro: `
-        <p><strong>This week: 21 remote jobs, including 10 in marketing and 11 in communications, plus three more tips to check out.</strong></p>`,
+        <p><strong>This week: 21 remote jobs, including 10 in marketing and 11 in communications, plus two more tips to check out.</strong></p>`,
       alsoTitle: "Also worth a look",
       stillOpen: [
         "https://job-boards.greenhouse.io/wikimedia/jobs/8127761",
@@ -87,7 +87,7 @@ window.RIJ = {
     { issue: 2, category: "marketing", title: "Marketing & Content Associate", org: "Ambitious Impact", field: "Charity",
       meta: "Remote, overlap with London preferred · £45,000 to £90,000 a year · No deadline", deadline: null,
       desc: "You will be responsible for marketing and content at Ambitious Impact, a charity working in the fields of health and animal welfare. Early applications are encouraged.",
-      url: "https://animaladvocacycareers.org/job/marketing-content-associate/" },
+      url: "https://www.ambitiousimpact.com/careers" },
     { issue: 2, category: "marketing", title: "Marketing Coordinator / Projektleitung Marketing (m/w/d)", org: "Animal Equality Germany", field: "Animal welfare",
       meta: "Remote in Germany · No deadline", deadline: null,
       desc: "You will be leading marketing projects at Animal Equality Germany. The role is permanent, full-time and based in Germany, working from home. Excellent German and very good English are required.",
@@ -128,9 +128,6 @@ window.RIJ = {
     { issue: 2, category: "also", title: "CRM Fundraising Manager*in", org: "BUND", field: "Environment",
       meta: "Berlin, hybrid · €64,900 a year · No deadline", deadline: null,
       url: "https://www.greenjobs.de/stellenanzeige/crm-fundraising-manager--100156085" },
-    { issue: 2, category: "also", title: "Communications Officer", org: "GuildHE", field: "Higher education policy",
-      meta: "Remote in the UK, monthly team day in London · £33,141 to £35,855 a year · UK work permit required · Deadline 27 Dec", deadline: "2026-12-27", ukPermit: true,
-      url: "https://www.charityjob.co.uk/jobs/guildhe/communications-officer/1092296" },
 
     { issue: 1, jobOfWeek: true, category: "marketing", title: "Head of Marketing", org: "Wikimedia Foundation", field: "Tech for Good",
       meta: "Remote in 8 European countries · No deadline", deadline: null,
