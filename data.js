@@ -6,6 +6,9 @@
   ukPermit: true adds "UK work permit required"
   Embargo: an issue and its jobs appear on the site on the Thursday after "date" (date + 2 days).
   To show it on another day, add webFrom: "YYYY-MM-DD" to the issue.
+  Single job outside an issue: no "issue", add extra: true, webFrom: "YYYY-MM-DD" (first day online) and a deadline.
+  It shows on /jobs (top of its category) and as an extra card on the home page, never on an issue page,
+  and disappears after its deadline. Delete the entry later; GA4 gets issue_date "none".
 */
 window.RIJ = {
   ISSUES: [
@@ -128,6 +131,11 @@ window.RIJ = {
     { issue: 2, category: "also", title: "CRM Fundraising Manager*in", org: "BUND", field: "Environment",
       meta: "Berlin, hybrid · €64,900 a year · No deadline", deadline: null,
       url: "https://www.greenjobs.de/stellenanzeige/crm-fundraising-manager--100156085" },
+
+    { extra: true, webFrom: "2026-12-03", category: "communications", title: "Senior Narrative Strategist", org: "FrameWorks Institute", field: "Narrative change",
+      meta: "Remote, core hours 9 am to 5 pm US Eastern time · $90,000 to $125,000 a year · Deadline 7 Dec", deadline: "2026-12-07",
+      desc: "FrameWorks Institute is looking for someone who turns framing research into guides, workshops and advice for campaigns. Seven to ten years' experience in narrative strategy, communications or campaign work is asked for.",
+      url: "https://www.frameworksinstitute.org/articles/senior-narrative-strategist/" },
 
     { issue: 1, jobOfWeek: true, category: "marketing", title: "Head of Marketing", org: "Wikimedia Foundation", field: "Tech for Good",
       meta: "Remote in 8 European countries · No deadline", deadline: null,

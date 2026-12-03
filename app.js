@@ -14,7 +14,9 @@
   }
   var LIVE = RAW.ISSUES.filter(function (i) { return webFrom(i) <= todayStr(); });
   var liveNums = LIVE.map(function (i) { return i.n; });
-  var D = { ISSUES: LIVE, JOBS: RAW.JOBS.filter(function (j) { return liveNums.indexOf(j.issue) !== -1; }) };
+  /* Jobs without an issue ("extra": true) go online from their own webFrom date and leave with their deadline */
+  function isExtra(j) { return j.extra && (!j.webFrom || j.webFrom <= todayStr()); }
+  var D = { ISSUES: LIVE, JOBS: RAW.JOBS.filter(function (j) { return liveNums.indexOf(j.issue) !== -1 || isExtra(j); }) };
   var page = document.body.getAttribute('data-page');
   var CAT_LABEL = { marketing: 'Marketing', communications: 'Communications', also: 'Also worth a look' };
 
@@ -40,7 +42,7 @@
   function issueDate(n) { var i = RAW.ISSUES.filter(function (x) { return x.n === n; })[0]; return i ? i.date : ''; }
   function jobAttrs(j) {
     return ' data-job="1" data-job-org="' + esc(j.org) + '" data-job-title="' + esc(j.title) + '" data-job-category="' + esc(j.category) +
-      '" data-issue-date="' + esc(issueDate(j.issue)) + '" data-featured="' + (j.featured ? 'yes' : 'no') + '"';
+      '" data-issue-date="' + esc(j.extra ? 'none' : issueDate(j.issue)) + '" data-featured="' + (j.featured ? 'yes' : 'no') + '"';
   }
   /* Title links to the same URL as "View the role" (same tab behaviour, same job_click data) */
   function titleLink(j) {
@@ -79,7 +81,8 @@
     var L = latest(), lj = jobsOf(L.n).filter(isOpen);
     var top = lj.filter(function (j) { return j.jobOfWeek; })
       .concat(lj.filter(function (j) { return !j.jobOfWeek && j.category === 'marketing'; }).slice(0, 2))
-      .concat(lj.filter(function (j) { return j.category === 'communications'; }).slice(0, 2));
+      .concat(lj.filter(function (j) { return j.category === 'communications'; }).slice(0, 2))
+      .concat(D.JOBS.filter(function (j) { return j.extra && isOpen(j); }));
     set('top-jobs', top.map(function (j) { return card(j, { showCategory: true }); }).join(''));
   }
 
@@ -87,7 +90,7 @@
   if (page === 'jobs') {
     var open = D.JOBS.filter(isOpen).sort(function (a, b) {
       var order = { marketing: 0, communications: 1, also: 2 };
-      return (b.issue - a.issue) || (order[a.category] - order[b.category]);
+      return ((b.extra ? 999 : b.issue) - (a.extra ? 999 : a.issue)) || (order[a.category] - order[b.category]);
     });
     var fields = open.map(function (j) { return j.field; }).filter(function (v, i, a) { return a.indexOf(v) === i; }).sort();
     var fSel = document.getElementById('f-field');
