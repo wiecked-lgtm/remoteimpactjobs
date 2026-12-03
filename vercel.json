@@ -1,1 +1,27 @@
-{"cleanUrls":true,"trailingSlash":false,"redirects":[{"source":"/issues/1","destination":"/issues/2026-11-24","permanent":true},{"source":"/issues","destination":"/jobs","permanent":false}],"rewrites":[{"source":"/issues/:n","destination":"/issue"}]}
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/issues/1",
+      "destination": "/issues/2026-11-24",
+      "permanent": true
+    },
+    {
+      "source": "/issues",
+      "destination": "/jobs",
+      "permanent": false
+    },
+    {
+      "source": "/subscribe",
+      "destination": "https://stephanies-newsletter-e9b995.beehiiv.com/subscribe",
+      "permanent": false
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/issues/:n",
+      "destination": "/issue"
+    }
+  ]
+}
