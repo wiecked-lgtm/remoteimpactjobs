@@ -20,6 +20,14 @@
   ],
   "rewrites": [
     {
+      "source": "/issues/2026-12-01",
+      "destination": "/issues-static/2026-12-01.html"
+    },
+    {
+      "source": "/issues/2026-11-24",
+      "destination": "/issues-static/2026-11-24.html"
+    },
+    {
       "source": "/issues/:n",
       "destination": "/issue"
     }

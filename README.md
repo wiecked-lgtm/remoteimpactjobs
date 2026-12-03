@@ -9,7 +9,7 @@ Vercel: Framework preset "Other", Root Directory `remoteimpactjobs-site`.
 - Clean URLs and the `/issues/:n` rewrite are set in `vercel.json`.
 
 ## Weekly update
-Only `data.js` changes: add the new issue at the top of `ISSUES` and its jobs to `JOBS`.
+`data.js` changes, then run `node gen-issue-pages.js` (builds `issues-static/` and the per-issue rewrites in `vercel.json` for link previews) and commit both: add the new issue at the top of `ISSUES` and its jobs to `JOBS`.
 Jobs with a past `deadline` disappear from `/jobs` automatically and show as "Closed" in their issue.
 
 ## Sign-up
