@@ -362,3 +362,5 @@ body:not([data-page="home"]) .page-head p { margin-top: 10px; }
 a.job-title, .job h3 a.job-title, .jotw h3 a.job-title { color: #1D2B2A; font-family: inherit; font-weight: inherit; font-size: inherit; text-decoration: none; }
 a.job-title:hover, .job h3 a.job-title:hover, .jotw h3 a.job-title:hover, a.job-title:focus-visible, .job h3 a.job-title:focus-visible, .jotw h3 a.job-title:focus-visible { color: #357771; }
 a.job-title:focus-visible { outline: 2px solid #357771; outline-offset: 3px; border-radius: 2px; }
+/* Home sign-up: keep the last line on one row on phones */
+@media (max-width: 620px) { .home-signup .signup-card .proof { font-size: min(.9rem, 3.5vw); } }
