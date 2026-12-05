@@ -107,9 +107,9 @@
       '<a class="btn btn-teal" href="' + SUBSCRIBE + '" target="_blank" rel="noopener" data-location="jobs-list">Subscribe for free</a></div>';
 
     function render() {
-      var c = document.getElementById('f-cat').value, f = fSel.value, noUk = document.getElementById('f-uk').checked, multi = document.getElementById('f-multi').checked;
+      var c = document.getElementById('f-cat').value, f = fSel.value, multi = document.getElementById('f-multi').checked;
       var list = open.filter(function (j) {
-        return (!c || j.category === c) && (!f || j.field === f) && (!noUk || !j.ukPermit) && (!multi || radius(j) <= 2);
+        return (!c || j.category === c) && (!f || j.field === f) && (!multi || radius(j) <= 2);
       });
       set('job-count', list.length + (list.length === 1 ? ' open job' : ' open jobs'));
       /* Same look as an issue page: one heading per area, then the cards */
@@ -128,7 +128,7 @@
       }).join('');
       set('job-list', list.length ? html : '<p class="empty">No jobs found. Change the filters.</p>');
     }
-    ['f-cat', 'f-field', 'f-uk', 'f-multi'].forEach(function (id) { document.getElementById(id).addEventListener('change', render); });
+    ['f-cat', 'f-field', 'f-multi'].forEach(function (id) { document.getElementById(id).addEventListener('change', render); });
     render();
   }
 
