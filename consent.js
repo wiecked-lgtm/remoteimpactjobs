@@ -82,7 +82,7 @@
         page_type: page
       });
     } else if ((a.getAttribute('href') || '').indexOf('beehiiv.com/subscribe') !== -1) {
-      dl.push({ event: 'subscribe_click', page_type: page, link_text: (a.textContent || '').trim() });
+      dl.push({ event: 'subscribe_click', page_type: page, link_text: (a.textContent || '').trim(), link_location: a.getAttribute('data-location') || '' });
     } else if (a.id === 'tally-open') {
       dl.push({ event: 'advertise_form_open', page_type: page });
     }

@@ -10,6 +10,7 @@ Vercel: Framework preset "Other", Root Directory `remoteimpactjobs-site`.
 
 ## Weekly update
 `data.js` changes, then run `node gen-issue-pages.js` (builds `issues/<date>.html` for link previews) and commit the new files: add the new issue at the top of `ISSUES` and its jobs to `JOBS`.
+Set `radius` (1 to 4, explained at the top of `data.js`) for every new job, it sorts `/jobs` and drives the country filter.
 Jobs with a past `deadline` disappear from `/jobs` automatically and show as "Closed" in their issue.
 
 ## Sign-up

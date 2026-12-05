@@ -88,31 +88,47 @@
 
   /* Jobs */
   if (page === 'jobs') {
+    /* radius: 1 worldwide or across Europe, 2 several countries, 3 one country, 4 UK work permit required (see data.js) */
+    function radius(j) {
+      if (j.radius) return j.radius;
+      if (j.ukPermit) return 4;
+      return /worldwide|Remote-first in Europe|Fully remote/i.test(j.meta) ? 1 : 3;
+    }
+    /* Broadest radius first inside each area, then the newer issue. Single extra jobs stay on top. */
     var open = D.JOBS.filter(isOpen).sort(function (a, b) {
-      var order = { marketing: 0, communications: 1, also: 2 };
-      return ((b.extra ? 999 : b.issue) - (a.extra ? 999 : a.issue)) || (order[a.category] - order[b.category]);
+      return ((b.extra ? 1 : 0) - (a.extra ? 1 : 0)) || (radius(a) - radius(b)) || ((b.issue || 0) - (a.issue || 0));
     });
     var fields = open.map(function (j) { return j.field; }).filter(function (v, i, a) { return a.indexOf(v) === i; }).sort();
     var fSel = document.getElementById('f-field');
     fields.forEach(function (f) { var o = document.createElement('option'); o.value = f; o.textContent = f; fSel.appendChild(o); });
+    var SUBSCRIBE = 'https://stephanies-newsletter-e9b995.beehiiv.com/subscribe';
+    /* Sign-up box between the cards, after the fifth job (only on longer lists) */
+    var INLINE = '<div class="inline-signup"><div><p class="is-title">Free job newsletter, every Tuesday.</p><p class="is-sub">Jobs by email on Tuesday, online on Thursday.</p></div>' +
+      '<a class="btn btn-teal" href="' + SUBSCRIBE + '" target="_blank" rel="noopener" data-location="jobs-list">Subscribe for free</a></div>';
 
     function render() {
-      var c = document.getElementById('f-cat').value, f = fSel.value, noUk = document.getElementById('f-uk').checked;
+      var c = document.getElementById('f-cat').value, f = fSel.value, noUk = document.getElementById('f-uk').checked, multi = document.getElementById('f-multi').checked;
       var list = open.filter(function (j) {
-        return (!c || j.category === c) && (!f || j.field === f) && (!noUk || !j.ukPermit);
+        return (!c || j.category === c) && (!f || j.field === f) && (!noUk || !j.ukPermit) && (!multi || radius(j) <= 2);
       });
       set('job-count', list.length + (list.length === 1 ? ' open job' : ' open jobs'));
       /* Same look as an issue page: one heading per area, then the cards */
       var groups = [['marketing', 'Marketing'], ['communications', 'Communications'], ['also', 'Also worth a look']];
+      var shown = 0, placed = false;
       var html = groups.map(function (g) {
         var items = list.filter(function (j) { return j.category === g[0]; });
         if (!items.length) return '';
-        return '<div class="issue"><h2>' + g[1] + '</h2></div>' +
-          (g[0] === 'also' ? '<ul class="hybrid">' + items.map(alsoItem).join('') + '</ul>' : items.map(function (j) { return card(j); }).join(''));
+        if (g[0] === 'also') return '<div class="issue"><h2>' + g[1] + '</h2></div><ul class="hybrid">' + items.map(alsoItem).join('') + '</ul>';
+        return '<div class="issue"><h2>' + g[1] + '</h2></div>' + items.map(function (j) {
+          shown++;
+          var out = card(j);
+          if (!placed && shown === 5 && list.length >= 8) { placed = true; out += INLINE; }
+          return out;
+        }).join('');
       }).join('');
       set('job-list', list.length ? html : '<p class="empty">No jobs found. Change the filters.</p>');
     }
-    ['f-cat', 'f-field', 'f-uk'].forEach(function (id) { document.getElementById(id).addEventListener('change', render); });
+    ['f-cat', 'f-field', 'f-uk', 'f-multi'].forEach(function (id) { document.getElementById(id).addEventListener('change', render); });
     render();
   }
 

@@ -364,3 +364,18 @@ a.job-title:hover, .job h3 a.job-title:hover, .jotw h3 a.job-title:hover, a.job-
 a.job-title:focus-visible { outline: 2px solid #357771; outline-offset: 3px; border-radius: 2px; }
 /* Home sign-up: keep the last line on one row on phones */
 @media (max-width: 620px) { .home-signup .signup-card .proof { font-size: min(.9rem, 3.5vw); } }
+
+/* Jobs page: sign-up box between the jobs, hiring box below the list */
+.inline-signup { display: flex; align-items: center; justify-content: space-between; gap: 16px 24px; margin: 22px 0; padding: 18px 22px; background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--yellow); border-radius: 8px; box-shadow: 0 6px 20px rgba(29,43,42,.08); }
+.inline-signup p { margin: 0; color: var(--ink); }
+.inline-signup .is-title { font-weight: 600; }
+.inline-signup .is-sub { margin-top: 4px; font-size: .9rem; color: var(--muted); }
+.inline-signup .btn { flex-shrink: 0; }
+.hiring-cta { margin: 48px 0 0; padding: 24px; background: #EAF2F1; border-radius: 8px; }
+.hiring-cta h2 { margin: 0 0 8px; font-size: 1.3rem; color: var(--teal); padding: 0; border: 0; }
+.hiring-cta p { margin: 0 0 16px; }
+.hiring-cta .btn { margin: 0; }
+@media (max-width: 620px) {
+  .inline-signup { flex-direction: column; align-items: stretch; padding: 18px; }
+  .inline-signup .btn { text-align: center; }
+}
