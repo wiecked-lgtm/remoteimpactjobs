@@ -106,7 +106,7 @@
     var SUBSCRIBE = 'https://stephanies-newsletter-e9b995.beehiiv.com/subscribe';
     /* Sign-up box between the cards, after the fifth job (only on longer lists) */
     var INLINE = '<div class="inline-signup"><div><p class="is-title">Free job newsletter, every Tuesday.</p></div>' +
-      '<a class="btn btn-teal" href="' + SUBSCRIBE + '" target="_blank" rel="noopener" data-location="jobs-list">Subscribe for free</a></div>';
+      '<a class="btn btn-teal" href="' + SUBSCRIBE + '" target="_blank" rel="noopener" data-location="jobs-list">Subscribe</a></div>';
 
     function render() {
       var c = document.getElementById('f-cat').value, f = fSel.value, multi = document.getElementById('f-multi').checked;
