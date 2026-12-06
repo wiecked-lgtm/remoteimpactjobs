@@ -7,8 +7,8 @@
   radius: how widely the job is open, used to sort /jobs and for the filter "Hide jobs that are restricted to a specific country".
     1 = remote worldwide or across Europe without a country limit, 2 = several countries or a region (EU, EEA, two countries),
     3 = one country, 4 = UK work permit required. Without a radius the site guesses from "meta" and ukPermit. Set it for every new job.
-  Embargo: an issue and its jobs appear on the site on the Thursday after "date" (date + 2 days).
-  To show it on another day, add webFrom: "YYYY-MM-DD" to the issue.
+  Release: an issue and its jobs appear on the site on "date" (Tuesday) at 00:01 Berlin time, the newsletter follows at 9:00.
+  To show it on another day, add webFrom: "YYYY-MM-DD" to the issue (from 00:01 Berlin time).
   Single job outside an issue: no "issue", add extra: true, webFrom: "YYYY-MM-DD" (first day online) and a deadline.
   It shows on /jobs (top of its category) and as an extra card on the home page, never on an issue page,
   and disappears after its deadline. Delete the entry later; GA4 gets issue_date "none".

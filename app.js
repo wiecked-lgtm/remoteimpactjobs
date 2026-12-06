@@ -1,21 +1,26 @@
 /* Renders jobs and issues from data.js. No build step needed. */
 (function () {
   var RAW = window.RIJ || { ISSUES: [], JOBS: [] };
-  /* Embargo: a new issue goes online on the Thursday after it is sent (send date + 2 days),
-     unless the issue sets its own "webFrom": "YYYY-MM-DD". */
-  function webFrom(i) {
-    if (i.webFrom) return i.webFrom;
-    var d = new Date(i.date + 'T00:00:00'); d.setDate(d.getDate() + 2);
-    return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+  /* Release: an issue and its jobs go online on the site on the send date (Tuesday) at 00:01 Berlin time,
+     unless the issue sets its own "webFrom": "YYYY-MM-DD" (then from 00:01 on that day). The newsletter follows at 9:00. */
+  function webFrom(i) { return i.webFrom || i.date; }
+  function berlinNow() {
+    var d = new Date(), p = {};
+    try {
+      new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Berlin', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
+        .formatToParts(d).forEach(function (x) { p[x.type] = x.value; });
+      return { date: p.year + '-' + p.month + '-' + p.day, min: parseInt(p.hour, 10) * 60 + parseInt(p.minute, 10) };
+    } catch (e) {
+      return { date: d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2), min: d.getHours() * 60 + d.getMinutes() };
+    }
   }
-  function todayStr() {
-    var d = new Date();
-    return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
-  }
-  var LIVE = RAW.ISSUES.filter(function (i) { return webFrom(i) <= todayStr(); });
+  function todayStr() { return berlinNow().date; }
+  /* true from 00:01 Berlin time on the given day */
+  function isLive(dateStr) { var n = berlinNow(); return dateStr < n.date || (dateStr === n.date && n.min >= 1); }
+  var LIVE = RAW.ISSUES.filter(function (i) { return isLive(webFrom(i)); });
   var liveNums = LIVE.map(function (i) { return i.n; });
   /* Jobs without an issue ("extra": true) go online from their own webFrom date and leave with their deadline */
-  function isExtra(j) { return j.extra && (!j.webFrom || j.webFrom <= todayStr()); }
+  function isExtra(j) { return j.extra && (!j.webFrom || isLive(j.webFrom)); }
   var D = { ISSUES: LIVE, JOBS: RAW.JOBS.filter(function (j) { return liveNums.indexOf(j.issue) !== -1 || isExtra(j); }) };
   var page = document.body.getAttribute('data-page');
   var CAT_LABEL = { marketing: 'Marketing', communications: 'Communications', also: 'Also worth a look' };
@@ -25,10 +30,7 @@
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   }
-  function today() {
-    var d = new Date();
-    return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
-  }
+  function today() { return todayStr(); }
   function isOpen(j) { return !j.deadline || j.deadline >= today(); }
   function fmtDate(iso) {
     var m = ['January','February','March','April','May','June','July','August','September','October','November','December'];
@@ -103,7 +105,7 @@
     fields.forEach(function (f) { var o = document.createElement('option'); o.value = f; o.textContent = f; fSel.appendChild(o); });
     var SUBSCRIBE = 'https://stephanies-newsletter-e9b995.beehiiv.com/subscribe';
     /* Sign-up box between the cards, after the fifth job (only on longer lists) */
-    var INLINE = '<div class="inline-signup"><div><p class="is-title">Free job newsletter, every Tuesday.</p><p class="is-sub">Jobs by email on Tuesday, online on Thursday.</p></div>' +
+    var INLINE = '<div class="inline-signup"><div><p class="is-title">Free job newsletter, every Tuesday.</p><p class="is-sub">New jobs every Tuesday by email and on the website.</p></div>' +
       '<a class="btn btn-teal" href="' + SUBSCRIBE + '" target="_blank" rel="noopener" data-location="jobs-list">Subscribe for free</a></div>';
 
     function render() {
@@ -136,8 +138,8 @@
   if (page === 'issue') {
     var m = location.pathname.match(/issues\/(\d{4}-\d{2}-\d{2})/) || location.search.match(/d=(\d{4}-\d{2}-\d{2})/);
     var d = m ? m[1] : (latest() && latest().date);
-    /* A direct link works from the send date (Tuesday). Issue pages are never listed and carry noindex in issue.html. */
-    var I = RAW.ISSUES.filter(function (i) { return i.date === d && i.date <= todayStr(); })[0];
+    /* The issue page is live from the same time as the jobs (Tuesday 00:01 Berlin time). Issue pages are never listed and carry noindex in issue.html. */
+    var I = RAW.ISSUES.filter(function (i) { return i.date === d && isLive(webFrom(i)); })[0];
     if (!I) { set('issue', '<p>This issue does not exist. <a href="/jobs">Back to open jobs</a></p>'); return; }
     document.title = I.title + ' · Remote Impact Jobs';
     var n = I.n, J = RAW.JOBS.filter(function (j) { return j.issue === n; });
@@ -148,7 +150,7 @@
     /* "Still open from last week": jobs that belong to an earlier issue, shown here by URL (no duplicate entries in JOBS) */
     var so = (I.stillOpen || []).map(function (u) { return RAW.JOBS.filter(function (j) { return j.url === u; })[0]; }).filter(Boolean);
     var line = '<img class="divider" src="/assets/dashed-line.png" alt="" aria-hidden="true">';
-    set('issue-head', '<p class="eyebrow">Weekly issue</p><h1 class="issue-title">' + esc(I.title) + '</h1><p class="issue-date">' + fmtDate(I.date) + '</p><p class="issue-note">This issue was sent out to subscribers on Tuesday. The jobs are published on the website from Thursday.</p>');
+    set('issue-head', '<p class="eyebrow">Weekly issue</p><h1 class="issue-title">' + esc(I.title) + '</h1><p class="issue-date">' + fmtDate(I.date) + '</p><p class="issue-note">This issue was sent out to subscribers on Tuesday. The jobs are also available on the website.</p>');
     set('issue',
       I.intro +
       w.map(jotw).join('') +
