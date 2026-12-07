@@ -23,7 +23,6 @@ window.RIJ = {
         <p><strong>This week: 21 remote jobs, including 10 in marketing and 11 in communications, plus two more tips to check out.</strong></p>`,
       alsoTitle: "Also worth a look",
       stillOpen: [
-        "https://job-boards.greenhouse.io/wikimedia/jobs/8127761",
         "https://jobs.ashbyhq.com/enode/f3674a79-1c5e-4078-8f50-26de047fa794",
         "https://job-boards.greenhouse.io/wikimedia/jobs/8248898",
         "https://ebujobs.teamtailor.com/jobs/8726000-communications-and-content-officer",
@@ -139,11 +138,6 @@ window.RIJ = {
       meta: "Remote, core hours 9 am to 5 pm US Eastern time · $90,000 to $125,000 a year · Deadline 7 Dec", deadline: "2026-12-07",
       desc: "FrameWorks Institute is looking for someone who turns framing research into guides, workshops and advice for campaigns. Seven to ten years' experience in narrative strategy, communications or campaign work is asked for.",
       url: "https://www.frameworksinstitute.org/articles/senior-narrative-strategist/" },
-
-    { issue: 1, jobOfWeek: true, category: "marketing", radius: 2, title: "Head of Marketing", org: "Wikimedia Foundation", field: "Tech for Good",
-      meta: "Remote in 8 European countries · No deadline", deadline: null,
-      desc: "Wikimedia is looking for a Head of Marketing to grow the audience of Wikipedia and its sister projects. You can work from Germany, France, Italy, the Netherlands, Poland, Spain, Switzerland or the UK.",
-      url: "https://job-boards.greenhouse.io/wikimedia/jobs/8127761" },
 
     { issue: 1, category: "marketing", radius: 2, title: "Field Marketing Manager, Firefox Enterprise", org: "Mozilla", field: "Tech for Good",
       meta: "Remote in Germany or France · No deadline", deadline: null,
