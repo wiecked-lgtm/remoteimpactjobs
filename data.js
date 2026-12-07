@@ -214,7 +214,7 @@ window.RIJ = {
       url: "https://thecyberhelpline.com/head-of-marketing" },
 
     { issue: 2, category: "communications", radius: 2, title: "Director of International Media Strategy", org: "Diaspora Alliance", field: "Democracy, human rights",
-      meta: "Remote, based in Berlin or Paris · €64,000 to €83,000 a year · No deadline", deadline: null,
+      meta: "Remote, based in Berlin or Paris · €64,000 to €83,000 a year · Deadline 10 Dec", deadline: "2026-12-10",
       desc: "You will be responsible for the international media strategy of an organisation that works against antisemitism and its political exploitation. The role asks for PR experience and international media contacts.",
       url: "https://careercenter.gainpower.org/job/director-of-international-media-strategy/86950885/" },
     { issue: 2, category: "communications", radius: 3, title: "Redakteur*in Social Media & Influencer Relations", org: "teilensWert", field: "Democracy",
