@@ -18,9 +18,9 @@ window.RIJ = {
     {
       n: 3,
       date: "2026-12-08",
-      title: "17 remote impact jobs in marketing and communications",
+      title: "19 remote impact jobs in marketing and communications",
       intro: `
-        <p><strong>This week: 17 remote jobs, including 5 in marketing and 12 in communications, plus three more tips to check out.</strong></p>`,
+        <p><strong>This week: 19 remote jobs, including 5 in marketing and 14 in communications, plus three more tips to check out.</strong></p>`,
       alsoTitle: "Also worth a look",
       stillOpen: [
         "https://aicurrent.bamboohr.com/careers/40",
@@ -148,6 +148,14 @@ window.RIJ = {
       meta: "Brussels preferred, remote as a consultant with an EU work permit · Deadline 11 Jan", deadline: "2027-01-11",
       desc: "Take over as maternity cover from March to September 2027, leading Europe-wide animal welfare campaigns and managing a team of four. The role calls for eight to ten years’ experience in campaigning, communications or advocacy.",
       url: "https://eurogroupforanimals.org/who-we-are/jobs/campaign-lead-maternity-cover" },
+    { issue: 3, category: "communications", radius: 2, title: "Communications Associate (freelance)", org: "In Place of War", field: "Arts and social change",
+      meta: "Remote in the UK or a Western European time zone, freelance, one day a week · £600 a month · Deadline 5 Jan", deadline: "2027-01-05",
+      desc: "In Place of War is looking for a freelancer to support the organisation’s communications and its climate project, EarthSonic, through social media posts, copywriting, website content and press relations. At least three years’ experience in communications and video editing in CapCut is key.",
+      url: "https://www.inplaceofwar.net/jobs" },
+    { issue: 3, category: "communications", radius: 1, title: "Communications Lead", org: "Trygg Mat Tracking", field: "Marine conservation",
+      meta: "Remote in Europe, including the UK, or Africa, full-time or part-time · Deadline 11 Dec", deadline: "2026-12-11",
+      desc: "The Norwegian organisation Trygg Mat Tracking, which combats illegal fishing, is looking for a Communications Lead to track down stories and turn them into articles, social media posts and campaigns. Five years’ experience in communications and a strong portfolio are a must.",
+      url: "https://www.tm-tracking.org/post/we-re-hiring-communications-lead" },
     { issue: 3, category: "communications", radius: 4, title: "Senior Strategic Communications Manager (Internal)", org: "Trussell", field: "Poverty and social justice",
       meta: "Home-based in the UK · £57,405 a year · UK work permit required · Deadline 3 Jan", deadline: "2027-01-03",
       desc: "Drive forward internal communications at Trussell, the network of food banks, and keep staff on track with the new strategy. The role is permanent and involves occasional travel.",
