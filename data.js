@@ -133,7 +133,7 @@ window.RIJ = {
       desc: "Draft and publish content for Climate Collective’s programmes and flagship reports, from press releases to social media posts. The benchmark is four to seven years’ experience in communications or editorial work.",
       url: "https://climatecollective.zohorecruit.in/jobs/careers/34634000011192013" },
     { issue: 3, category: "communications", radius: 2, title: "Communications Manager, Large-Scale Fisheries", org: "The Nature Conservancy", field: "Nature conservation",
-      meta: "Remote, in countries where TNC has an office · No deadline", deadline: null,
+      meta: "Remote, in countries where TNC has an office", deadline: "2026-12-08",
       desc: "Deliver communications for The Nature Conservancy’s Large-Scale Fisheries team, from media relations to specialist content. The role needs seven years’ experience in communications and media strategy.",
       url: "https://careers.tnc.org/us/en/job/JR104446/Communications-Manager-Large-Scale-Fisheries" },
     { issue: 3, category: "communications", radius: 2, title: "Communications & Growth Lead - Europe", org: "Meedan", field: "Tech for good",
