@@ -103,6 +103,14 @@
     var fields = open.map(function (j) { return j.field; }).filter(function (v, i, a) { return a.indexOf(v) === i; }).sort();
     var fSel = document.getElementById('f-field');
     fields.forEach(function (f) { var o = document.createElement('option'); o.value = f; o.textContent = f; fSel.appendChild(o); });
+    /* Search: every word must appear in title, organisation, field, meta line or description (ignores case and accents) */
+    var qEl = document.getElementById('f-q');
+    function norm(s) { return String(s == null ? '' : s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[’']/g, "'").replace(/\s+/g, ' ').trim(); }
+    function matches(j, words) {
+      if (!words.length) return true;
+      var hay = norm([j.title, j.org, j.field, j.meta, j.desc, CAT_LABEL[j.category]].join(' '));
+      return words.every(function (w) { return hay.indexOf(w) !== -1; });
+    }
     var SUBSCRIBE = 'https://stephanies-newsletter-e9b995.beehiiv.com/subscribe';
     /* Sign-up box between the cards, after the fifth job (only on longer lists) */
     var INLINE = '<div class="inline-signup"><div><p class="is-title">Free job newsletter, every Tuesday.</p></div>' +
@@ -110,8 +118,9 @@
 
     function render() {
       var c = document.getElementById('f-cat').value, f = fSel.value, multi = document.getElementById('f-multi').checked;
+      var words = norm(qEl.value).split(' ').filter(Boolean);
       var list = open.filter(function (j) {
-        return (!c || j.category === c) && (!f || j.field === f) && (!multi || radius(j) <= 2);
+        return (!c || j.category === c) && (!f || j.field === f) && (!multi || radius(j) <= 2) && matches(j, words);
       });
       set('job-count', list.length + (list.length === 1 ? ' open job' : ' open jobs'));
       /* Same look as an issue page: one heading per area, then the cards */
@@ -128,9 +137,10 @@
           return out;
         }).join('');
       }).join('');
-      set('job-list', list.length ? html : '<p class="empty">No jobs found. Change the filters.</p>');
+      set('job-list', list.length ? html : '<p class="empty">No jobs found. Change the search or the filters.</p>');
     }
     ['f-cat', 'f-field', 'f-multi'].forEach(function (id) { document.getElementById(id).addEventListener('change', render); });
+    qEl.addEventListener('input', render);
     render();
   }
 
