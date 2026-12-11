@@ -26,6 +26,11 @@
       "source": "/kit/cv",
       "destination": "https://docs.google.com/document/d/1wcrE7KeU-OMK7sAr-h0KU-E9BCK0c3_aJx3oJFPrlro/copy",
       "permanent": false
+    },
+    {
+      "source": "/kit/canva",
+      "destination": "https://canva.link/9stk34wexxekmjz",
+      "permanent": false
     }
   ],
   "rewrites": [
