@@ -16,6 +16,21 @@
       "source": "/subscribe",
       "destination": "https://stephanies-newsletter-e9b995.beehiiv.com/subscribe",
       "permanent": false
+    },
+    {
+      "source": "/kit/cv-marketing",
+      "destination": "https://docs.google.com/document/d/1ol3jN6s32IazAE1gXU3TO88sKdfHvxfZ8-7lm_3_Y0g/copy",
+      "permanent": false
+    },
+    {
+      "source": "/kit/cv-communications",
+      "destination": "https://docs.google.com/document/d/1KSLdYtFJAjtp37p_ECdHA_Rmojd4tHWSKx9y45ncO-o/copy",
+      "permanent": false
+    },
+    {
+      "source": "/kit/cover-letter",
+      "destination": "https://docs.google.com/document/d/1oY85BUuSSiBn1KugdKKMP3YTSE_h4uBpsZaUWtFhYQU/copy",
+      "permanent": false
     }
   ],
   "rewrites": [
