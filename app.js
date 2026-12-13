@@ -100,9 +100,24 @@
     var open = D.JOBS.filter(isOpen).sort(function (a, b) {
       return ((b.extra ? 1 : 0) - (a.extra ? 1 : 0)) || (radius(a) - radius(b)) || ((b.issue || 0) - (a.issue || 0));
     });
-    var fields = open.map(function (j) { return j.field; }).filter(function (v, i, a) { return a.indexOf(v) === i; }).sort();
+    /* The Field dropdown shows a few broad groups. The detailed field stays on each card; new fields are sorted into a group by keyword, otherwise "Other". */
+    var GROUPS = ['Climate and environment', 'Animals', 'Human rights and democracy', 'Tech and AI', 'Development and social impact', 'Education and science', 'Culture, media and sport', 'Other'];
+    var GROUP_RULES = [
+      ['Animals', /animal/i],
+      ['Culture, media and sport', /sport|\barts?\b|media|culture|ocean racing/i],
+      ['Human rights and democracy', /rights|democracy|justice system/i],
+      ['Education and science', /education|science|research|evaluation/i],
+      ['Tech and AI', /\bai\b|digital|open source|tech for good|chips/i],
+      ['Climate and environment', /climate|environment|conservation|nature|marine|energy|ocean/i],
+      ['Development and social impact', /development|financial|poverty|charity|food|health|social/i]
+    ];
+    function fieldGroup(f) {
+      for (var i = 0; i < GROUP_RULES.length; i++) if (GROUP_RULES[i][1].test(f || '')) return GROUP_RULES[i][0];
+      return 'Other';
+    }
+    var usedGroups = open.map(function (j) { return fieldGroup(j.field); });
     var fSel = document.getElementById('f-field');
-    fields.forEach(function (f) { var o = document.createElement('option'); o.value = f; o.textContent = f; fSel.appendChild(o); });
+    GROUPS.filter(function (g) { return usedGroups.indexOf(g) !== -1; }).forEach(function (g) { var o = document.createElement('option'); o.value = g; o.textContent = g; fSel.appendChild(o); });
     /* Search: every word must appear in title, organisation, field, meta line or description (ignores case and accents) */
     var qEl = document.getElementById('f-q');
     function norm(s) { return String(s == null ? '' : s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[’']/g, "'").replace(/\s+/g, ' ').trim(); }
@@ -120,7 +135,7 @@
       var c = document.getElementById('f-cat').value, f = fSel.value, multi = document.getElementById('f-multi').checked;
       var words = norm(qEl.value).split(' ').filter(Boolean);
       var list = open.filter(function (j) {
-        return (!c || j.category === c) && (!f || j.field === f) && (!multi || radius(j) <= 2) && matches(j, words);
+        return (!c || j.category === c) && (!f || fieldGroup(j.field) === f) && (!multi || radius(j) <= 2) && matches(j, words);
       });
       set('job-count', list.length + (list.length === 1 ? ' open job' : ' open jobs'));
       /* Same look as an issue page: one heading per area, then the cards */
