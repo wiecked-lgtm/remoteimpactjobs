@@ -93,7 +93,7 @@ window.RIJ = {
       url: "https://globalfundforwomen.bamboohr.com/careers/187" },
 
     { issue: 3, category: "marketing", radius: 2, title: "Social Media Content Producer (1-Year Fixed-Term)", org: "Health Care Without Harm", field: "Health and environment",
-      meta: "Remote, with five hours’ overlap with US Eastern time · Deadline 15 Dec", deadline: "2026-12-15",
+      meta: "Remote, with five hours’ overlap with US Eastern time", deadline: "2026-12-13",
       desc: "Create content for Health Care Without Harm’s global channels, from short videos to carousels. This is a one-year fixed-term role, suitable for candidates with three years’ experience and a strong portfolio.",
       url: "https://recruiting.paylocity.com/Recruiting/Jobs/Details/4708738" },
     { issue: 3, category: "marketing", radius: 1, title: "Social Media & Communications Coordinator", org: "HERA Ocean Racing", field: "Ocean racing",
