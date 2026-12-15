@@ -132,7 +132,11 @@
       '<a class="btn btn-teal" href="' + SUBSCRIBE + '" target="_blank" rel="noopener" data-location="jobs-list">Subscribe</a></div>';
 
     function render() {
-      var c = document.getElementById('f-cat').value, f = fSel.value, multi = document.getElementById('f-multi').checked;
+      var catSel = document.getElementById('f-cat'), multiBox = document.getElementById('f-multi');
+      /* Hybrid jobs are tied to one place, so they cannot be chosen while country-restricted jobs are hidden */
+      var hybridOpt = catSel.querySelector('option[value="also"]');
+      if (hybridOpt) { hybridOpt.disabled = multiBox.checked; if (multiBox.checked && catSel.value === 'also') catSel.value = ''; }
+      var c = catSel.value, f = fSel.value, multi = multiBox.checked;
       var words = norm(qEl.value).split(' ').filter(Boolean);
       var list = open.filter(function (j) {
         return (!c || j.category === c) && (!f || fieldGroup(j.field) === f) && (!multi || radius(j) <= 2) && matches(j, words);
