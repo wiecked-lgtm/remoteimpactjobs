@@ -23,7 +23,7 @@
   function isExtra(j) { return j.extra && (!j.webFrom || isLive(j.webFrom)); }
   var D = { ISSUES: LIVE, JOBS: RAW.JOBS.filter(function (j) { return liveNums.indexOf(j.issue) !== -1 || isExtra(j); }) };
   var page = document.body.getAttribute('data-page');
-  var CAT_LABEL = { marketing: 'Marketing', communications: 'Communications', also: 'Also worth a look' };
+  var CAT_LABEL = { marketing: 'Marketing', communications: 'Communications', also: 'Also worth a look (hybrid)' };
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -105,11 +105,11 @@
     var GROUP_RULES = [
       ['Animals', /animal/i],
       ['Culture, media and sport', /sport|\barts?\b|media|culture|ocean racing/i],
-      ['Human rights and democracy', /rights|democracy|justice system/i],
-      ['Education and science', /education|science|research|evaluation/i],
+      ['Human rights and democracy', /rights|democracy|justice system|legal/i],
+      ['Education and science', /education|science|research|evaluation|knowledge/i],
       ['Tech and AI', /\bai\b|digital|open source|tech for good|chips/i],
       ['Climate and environment', /climate|environment|conservation|nature|marine|energy|ocean/i],
-      ['Development and social impact', /development|financial|poverty|charity|food|health|social/i]
+      ['Development and social impact', /development|financial|poverty|charity|food|health|social|youth|altruism/i]
     ];
     function fieldGroup(f) {
       for (var i = 0; i < GROUP_RULES.length; i++) if (GROUP_RULES[i][1].test(f || '')) return GROUP_RULES[i][0];
@@ -139,7 +139,7 @@
       });
       set('job-count', list.length + (list.length === 1 ? ' open job' : ' open jobs'));
       /* Same look as an issue page: one heading per area, then the cards */
-      var groups = [['marketing', 'Marketing'], ['communications', 'Communications'], ['also', 'Also worth a look']];
+      var groups = [['marketing', 'Marketing'], ['communications', 'Communications'], ['also', 'Also worth a look (hybrid)']];
       var shown = 0, placed = false;
       var html = groups.map(function (g) {
         var items = list.filter(function (j) { return j.category === g[0]; });
@@ -183,7 +183,7 @@
       (cm.length ? line + '<h2 id="communications">Communications</h2>' + cm.map(function (j) { return card(j); }).join('') : '') +
       (so.length ? line + '<h2>Still open from last week</h2>' + so.map(function (j) { return card(j); }).join('') : '') +
       (I.practice ? line + '<h2>' + esc(I.practice.title) + '</h2>' + I.practice.html : '') +
-      (al.length ? '<h2>' + esc(I.alsoTitle || 'Also worth a look') + '</h2><ul class="hybrid">' + al.map(alsoItem).join('') + '</ul>' : '') +
+      (al.length ? '<h2>' + esc(I.alsoTitle || 'Also worth a look (hybrid)') + '</h2><ul class="hybrid">' + al.map(alsoItem).join('') + '</ul>' : '') +
       document.getElementById('nectar-tpl').innerHTML +
       (I.closing || '') +
       '<img class="signoff" src="/assets/signoff.png" alt="Hummingbird flying away with a letter" width="150"><p>Stephanie</p>');
