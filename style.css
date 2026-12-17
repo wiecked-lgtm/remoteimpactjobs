@@ -386,3 +386,23 @@ a.job-title:focus-visible { outline: 2px solid #357771; outline-offset: 3px; bor
   .inline-signup { flex-direction: column; align-items: stretch; padding: 18px; }
   .inline-signup .btn { text-align: center; }
 }
+
+/* Advertise: key figures card overlapping the header (17.12.2026) */
+.adv-glance { position: relative; margin-top: -28px; }
+.adv-glance .glance-card { max-width: 720px; background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--yellow); border-radius: 8px; padding: 20px 24px 18px; box-shadow: 0 6px 20px rgba(29,43,42,.08); }
+.adv-glance .eyebrow { margin: 0 0 14px; }
+.glance-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; }
+.glance-tile { padding: 4px 16px; border-left: 1px solid var(--line); }
+.glance-tile:first-child { padding-left: 0; border-left: 0; }
+.glance-tile strong { display: block; font-family: var(--serif); font-weight: 600; font-size: 2.3rem; line-height: 1.1; color: var(--teal); letter-spacing: -0.01em; }
+.glance-tile span { display: block; margin-top: 6px; font-size: .88rem; line-height: 1.4; color: var(--muted); }
+.glance-note { margin: 16px 0 0; padding-top: 12px; border-top: 1px solid var(--line); font-size: .78rem; line-height: 1.45; color: var(--muted); }
+body[data-page="advertise"] main.wrap { padding-top: 36px; }
+@media (max-width: 620px) {
+  .adv-glance { margin-top: -24px; }
+  .adv-glance .glance-card { padding: 18px 18px 16px; }
+  .glance-grid { grid-template-columns: repeat(2, 1fr); row-gap: 18px; }
+  .glance-tile { padding: 0 12px; }
+  .glance-tile:nth-child(odd) { padding-left: 0; border-left: 0; }
+  .glance-tile strong { font-size: 2rem; }
+}
