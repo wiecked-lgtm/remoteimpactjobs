@@ -291,7 +291,7 @@ window.RIJ = {
       desc: "Set the marketing strategy for GiveDirectly, an organisation that transfers money directly to people living in extreme poverty. The role involves two to five trips a year.",
       url: "https://job-boards.greenhouse.io/givedirectly/jobs/4746653005" },
     { issue: 2, category: "marketing", radius: 1, title: "Open Source Marketing Specialist (Contractor)", org: "Linux Foundation", field: "Open source",
-      meta: "Remote worldwide · $8,000 to $10,000 a month · Contractor · No deadline", deadline: null,
+      meta: "Remote worldwide · $8,000 to $10,000 a month · Contractor · No deadline", deadline: "2026-12-18",
       desc: "Plan and publish marketing content for Linux Foundation open-source projects. The role is on a contract basis.",
       url: "https://careers.linuxfoundation.org/jobs/728226-open-source-marketing-specialist-contractor" },
     { issue: 2, category: "marketing", radius: 2, title: "Campaigning Fundraising", org: "HateAid", field: "Digital rights",
