@@ -28,6 +28,11 @@
       "permanent": false
     },
     {
+      "source": "/kit/tracker",
+      "destination": "https://docs.google.com/spreadsheets/d/1seZy1V1R0coQ93dQyK6ZXrjE0Mizf172YoVMJ85N3rI/copy",
+      "permanent": false
+    },
+    {
       "source": "/kit/cv",
       "destination": "https://docs.google.com/document/d/1z3k8MMNIdqrx3tD_f2ah-e78hZrsmI01gOKV_l7N7J0/copy",
       "permanent": false
