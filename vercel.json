@@ -19,12 +19,17 @@
     },
     {
       "source": "/kit/cover-letter",
-      "destination": "https://docs.google.com/document/d/1C2ETtlLdsJAH8O6TjPv5fmuNa5qKS8Ec6DY6uv4m-9A/copy",
+      "destination": "https://docs.google.com/document/d/1SGazDNdpQvEBBpo_hit3JGfIb12kFd9FPI73W0glk9I/copy",
+      "permanent": false
+    },
+    {
+      "source": "/kit/story-bank",
+      "destination": "https://docs.google.com/document/d/1Qew1jvwCc4YzhNkoHRHClvYKEkadZ2nlmkz-aBAN56o/copy",
       "permanent": false
     },
     {
       "source": "/kit/cv",
-      "destination": "https://docs.google.com/document/d/1yBQ88UkHfCnXKq2E7_AviWcHB-8clLr6FzyI46AaISE/copy",
+      "destination": "https://docs.google.com/document/d/1z3k8MMNIdqrx3tD_f2ah-e78hZrsmI01gOKV_l7N7J0/copy",
       "permanent": false
     }
   ],
