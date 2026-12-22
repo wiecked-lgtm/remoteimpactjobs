@@ -20,8 +20,9 @@ window.RIJ = {
       date: "2026-12-22",
       title: "20 remote impact jobs in marketing and communications",
       intro: `
-        <p><strong>This week: 20 jobs, including 7 in marketing and 13 in communications, plus four more tips worth checking out.</strong></p>
-        <p>There is no issue on 29 December. The next one arrives on 5 January 2027. Many application deadlines run until mid-January, so you can apply in your own time over the holidays. This newsletter now has over 4,500 readers. Thank you for being part of it. I wish you a lovely and peaceful festive season.</p>`,
+        <p><strong>This week: 20 jobs, including 7 in marketing and 13 in communications, plus three more tips worth checking out.</strong></p>
+        <p>There is no issue on 29 December. The next one arrives on 5 January 2027. Many application deadlines run until mid-January, so you can apply in your own time over the holidays.</p>
+        <p>This newsletter now has over 4,500 readers. Thank you for being part of it. I wish you a lovely and peaceful festive season.</p>`,
       alsoTitle: "Also worth a look (hybrid)",
       stillOpen: [
         "https://ourworldindata.org/were-hiring-a-communications-and-editorial-officer",
@@ -160,6 +161,10 @@ window.RIJ = {
       meta: "Remote, from your own location · Full-time consultancy, 11 months · Deadline 4 Jan", deadline: "2027-01-04",
       desc: "For its Black Sea project, UNESCO’s Intergovernmental Oceanographic Commission needs support with knowledge management and communication. Five years’ experience in multi-country projects is essential.",
       url: "https://drive.google.com/file/d/17L9sYITf11nZ4kYRA3O9vynbVzQdgglC/view" },
+    { issue: 5, category: "communications", radius: 1, title: "Project Communicators Network Contractor", org: "Global Environment Facility", field: "Environment",
+      meta: "Global · Six-month contract · Deadline 15 Jan", deadline: "2027-01-15",
+      desc: "The Global Environment Facility, an international fund for environmental projects, is looking for someone to coordinate its network of project communicators. At least ten years’ experience in communications is required.",
+      url: "https://www.thegef.org/careers" },
     { issue: 5, category: "communications", radius: 1, title: "Communications Officer (Maternity Cover)", org: "PEFC International", field: "Forests and sustainability",
       meta: "Remote or hybrid in Geneva, overlap with Swiss business hours · Around 7 months fixed-term from March · Deadline 25 Jan", deadline: "2027-01-25",
       desc: "PEFC International, the organisation behind a global certification scheme for sustainable forest management, needs maternity cover. The role focuses on video editing and managing the social media channels.",
@@ -192,10 +197,6 @@ window.RIJ = {
       meta: "At home in the UK, in London roughly every two weeks · UK work permit required · £42,000 to £45,000 a year full-time equivalent · Deadline 14 Jan", deadline: "2027-01-14", ukPermit: true,
       desc: "The Circle, a women’s rights organisation, is looking for someone to work in digital and social media. The role can be done from home, with a meeting in London roughly every two weeks.",
       url: "https://www.thecircle.ngo/vacancies/digital-and-social-media-manager/" },
-    { issue: 5, category: "communications", radius: 4, title: "Scientific Communications and Content Assistant", org: "Humane Slaughter Association", field: "Animal welfare",
-      meta: "Remote in the UK · UK work permit required · £25,754 to £30,986 a year · Deadline 31 Dec", deadline: "2026-12-31", ukPermit: true,
-      desc: "The Humane Slaughter Association, a science-based animal welfare organisation, is seeking support for scientific communication and content. It is a permanent, full-time position.",
-      url: "https://www.charityjob.co.uk/jobs/humane-slaughter-association/scientific-communications-and-content-assistant/1092590" },
     { issue: 5, category: "communications", radius: 3, title: "Communications Manager", org: "Governikus", field: "IT security",
       meta: "Remote in Germany · Security clearance required · No deadline", deadline: null,
       desc: "Governikus, a company specialising in secure digital communication, is looking for support with the web communications of a federal project. Very good knowledge of WordPress, TYPO3 and SEO is essential.",
@@ -206,9 +207,6 @@ window.RIJ = {
     { issue: 5, category: "also", radius: 3, title: "Communications and Membership Coordinator", org: "SOLIDAR", field: "Development and civil society",
       meta: "Brussels, remote working possible · Deadline 4 Jan", deadline: "2027-01-04",
       url: "https://eububblejobs.com/job/communications-and-membership-coordinator-2026-december" },
-    { issue: 5, category: "also", radius: 4, title: "Acting Marketing and Brand Lead", org: "Battersea Dogs & Cats Home", field: "Animal welfare",
-      meta: "London, hybrid · UK work permit required · £59,842 a year · Deadline 5 Jan", deadline: "2027-01-05", ukPermit: true,
-      url: "https://www.charityjob.co.uk/jobs/battersea-dogs-cats-home/acting-marketing-and-brand-lead/1093720" },
     { issue: 5, category: "also", radius: 4, title: "Head of Communications", org: "Blue Marine Foundation", field: "Marine conservation",
       meta: "London, hybrid · UK work permit required · £60,000 to £70,000 a year · Deadline 3 Jan", deadline: "2027-01-03", ukPermit: true,
       url: "https://www.bluemarinefoundation.com/position/head-of-communications/" },
