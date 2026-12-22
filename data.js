@@ -459,6 +459,10 @@ window.RIJ = {
       meta: "Berlin, hybrid · €64,900 a year · No deadline", deadline: null,
       url: "https://www.greenjobs.de/stellenanzeige/crm-fundraising-manager--100156085" },
 
+    { extra: true, webFrom: "2026-12-22", category: "communications", radius: 1, title: "Digital Content Design Analyst", org: "UNDP", field: "Gender equality",
+      meta: "Home-based, open to all candidates · Full-time, 11 months · Deadline 24 Dec", deadline: "2026-12-24",
+      desc: "The UNDP Gender Team is looking for someone to design graphics and videos for its Inclusive Economies portfolio and to look after the EQUANOMICS website and social media. A master’s degree and two years’ experience, or a bachelor’s degree and four years, plus design software such as Figma or Canva, are required.",
+      url: "https://estm.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/38121" },
     { extra: true, webFrom: "2026-12-03", category: "communications", radius: 2, title: "Senior Narrative Strategist", org: "FrameWorks Institute", field: "Narrative change",
       meta: "Remote, core hours 9 am to 5 pm US Eastern time · $90,000 to $125,000 a year · Deadline 7 Dec", deadline: "2026-12-07",
       desc: "FrameWorks Institute is looking for someone who turns framing research into guides, workshops and advice for campaigns. Seven to ten years' experience in narrative strategy, communications or campaign work is asked for.",
