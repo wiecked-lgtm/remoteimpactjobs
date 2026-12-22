@@ -105,10 +105,10 @@
     var GROUP_RULES = [
       ['Animals', /animal/i],
       ['Culture, media and sport', /sport|\barts?\b|media|culture|ocean racing/i],
-      ['Human rights and democracy', /rights|democracy|justice system|legal/i],
+      ['Human rights and democracy', /rights|democracy|justice system|legal|future/i],
       ['Education and science', /education|science|research|evaluation|knowledge/i],
-      ['Tech and AI', /\bai\b|digital|open source|tech for good|chips/i],
-      ['Climate and environment', /climate|environment|conservation|nature|marine|energy|ocean/i],
+      ['Tech and AI', /\bai\b|digital|open source|tech for good|chips|infrastructure|security/i],
+      ['Climate and environment', /climate|environment|conservation|nature|marine|energy|ocean|forest|sustainab/i],
       ['Development and social impact', /development|financial|poverty|charity|food|health|social|youth|altruism/i]
     ];
     function fieldGroup(f) {
