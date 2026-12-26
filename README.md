@@ -13,6 +13,9 @@ Vercel: Framework preset "Other", Root Directory `remoteimpactjobs-site`.
 Set `radius` (1 to 4, explained at the top of `data.js`) for every new job, it sorts `/jobs` and drives the country filter.
 Jobs with a past `deadline` disappear from `/jobs` automatically and show as "Closed" in their issue.
 
+## Static job list
+`node build-static.js` writes the open jobs into `index.html` and `jobs.html` (between the `static:` markers) and builds `sitemap.xml`, so crawlers without JavaScript can read the jobs. Never edit between the markers by hand. A GitHub Action runs it every night and after every change to `data.js`, so pull before you push.
+
 ## Sign-up
 Replace the block between `<!-- SIGNUP -->` and `<!-- /SIGNUP -->` in `index.html` and `about.html`
 with the beehiiv embed once the account is unlocked, and update the Datenschutz page.

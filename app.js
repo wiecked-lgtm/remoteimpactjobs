@@ -83,7 +83,7 @@
     var L = latest(), lj = jobsOf(L.n).filter(isOpen);
     var top = lj.filter(function (j) { return j.jobOfWeek; })
       .concat(lj.filter(function (j) { return !j.jobOfWeek && j.category === 'marketing'; }).slice(0, 2))
-      .concat(lj.filter(function (j) { return j.category === 'communications'; }).slice(0, 2))
+      .concat(lj.filter(function (j) { return !j.jobOfWeek && j.category === 'communications'; }).slice(0, 2))
       .concat(D.JOBS.filter(function (j) { return j.extra && isOpen(j); }));
     set('top-jobs', top.map(function (j) { return card(j, { showCategory: true }); }).join(''));
   }

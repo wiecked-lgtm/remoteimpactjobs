@@ -1,0 +1,29 @@
+# Writes the current job list into the pages: every night shortly after midnight in Berlin
+# (two times because of summer and winter time) and after every change to data.js or app.js.
+name: Refresh job list
+on:
+  schedule:
+    - cron: '5 22 * * *'
+    - cron: '5 23 * * *'
+  push:
+    branches: [main]
+    paths: ['data.js', 'app.js', 'build-static.js']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: refresh-jobs
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node build-static.js
+      - name: Commit if something changed
+        run: |
+          git add index.html jobs.html sitemap.xml
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh static job list"
+          git pull --rebase origin main
+          git push
