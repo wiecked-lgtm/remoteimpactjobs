@@ -418,3 +418,18 @@ body[data-page="advertise"] main.wrap { padding-top: 36px; }
 .click-bar { grid-column: 1 / -1; grid-row: 2; height: 8px; background: #e3ebea; border-radius: 4px; overflow: hidden; }
 .click-bar i { display: block; height: 100%; background: var(--teal); border-radius: 4px; }
 @media (max-width: 640px) { .click-cols { grid-template-columns: 1fr; gap: 20px; } }
+
+/* Reader quotes: a band of its own, clearly set apart from the page text (advertise) */
+.voices { background: var(--teal); color: #fff; margin: 48px 0 16px; padding: 44px 0 48px; }
+.voices h2 { margin: 0 0 28px; font-size: 1.7rem; color: #fff; }
+.voices-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 56px; }
+.voices figure { margin: 0; display: flex; flex-direction: column; }
+.voices figure::before { content: "\201C"; font-family: var(--serif); font-size: 5rem; line-height: 1; height: 48px; color: var(--yellow); }
+.voices blockquote { margin: 0 0 18px; font-family: var(--serif); font-size: 1.25rem; line-height: 1.5; }
+.voices figcaption { margin-top: auto; font-size: .95rem; }
+.voices figcaption a, .voices figcaption b { color: #fff; font-weight: 600; }
+.voices figcaption span { display: block; color: #dcebe9; font-size: .9rem; }
+@media (max-width: 720px) { .voices { padding: 34px 0 38px; } .voices-grid { grid-template-columns: 1fr; gap: 34px; } .voices h2 { font-size: 1.45rem; } .voices blockquote { font-size: 1.12rem; } }
+.adv-part > * { max-width: 720px; }
+main > .adv-part:first-child { padding-top: 36px; }
+main > .adv-part:last-child { padding-bottom: 72px; }
