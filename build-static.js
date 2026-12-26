@@ -1,7 +1,7 @@
 /* Writes the open jobs into index.html and jobs.html, and builds sitemap.xml.
    Why: most AI crawlers do not run JavaScript, so without this they see no jobs at all.
    Run after every data.js change: node build-static.js (no packages needed).
-   .github/workflows/refresh-jobs.yml also runs it every night so closed jobs drop out.
+   .github/workflows/refresh-jobs.yml also runs it every night and commits the result, so closed jobs drop out.
    It runs app.js itself with a tiny stand-in for the page, so the markup is always the same as in the browser.
    In the browser app.js still renders the list again, visitors always see the current state. */
 var fs = require('fs'), vm = require('vm'), path = require('path');
