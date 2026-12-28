@@ -126,7 +126,7 @@
       var hay = norm([j.title, j.org, j.field, j.meta, j.desc, CAT_LABEL[j.category]].join(' '));
       return words.every(function (w) { return hay.indexOf(w) !== -1; });
     }
-    var SUBSCRIBE = 'https://stephanies-newsletter-e9b995.beehiiv.com/subscribe';
+    var SUBSCRIBE = 'https://go.remoteimpactjobs.eu/subscribe';
     /* Sign-up box between the cards, after the fifth job (only on longer lists) */
     var INLINE = '<div class="inline-signup"><div><p class="is-title">Free job newsletter, every Tuesday.</p></div>' +
       '<a class="btn btn-teal" href="' + SUBSCRIBE + '" target="_blank" rel="noopener" data-location="jobs-list">Subscribe</a></div>';
