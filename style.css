@@ -437,3 +437,10 @@ body[data-page="advertise"] main.wrap { padding-top: 36px; }
 .adv-part > * { max-width: 720px; }
 main > .adv-part:first-child { padding-top: 36px; }
 main > .adv-part:last-child { padding-bottom: 72px; }
+
+/* Paid placements on /jobs and issue pages */
+.job.paid, .job.cm.paid { background: #F1F7F6; border: 1px solid #D5E4E2; border-left: 4px solid #357771; border-radius: 8px; padding: 18px 20px 20px; margin: 0 0 16px; }
+.issue + .job.paid, h2 + .job.paid { margin-top: 18px; }
+.job .paid-label { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; margin: 0 0 10px; }
+.paid-label { font-size: .85rem; color: var(--muted); }
+.paid-pill { background: #FBD530; color: #1D2B2A; font-weight: 700; padding: 2px 10px; border-radius: 999px; }

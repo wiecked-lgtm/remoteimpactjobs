@@ -41,6 +41,23 @@ function save(file, text) {
   return true;
 }
 
+/* Checks the rules for paid placements. Only warns, so a mistake never stops the nightly refresh. */
+(function () {
+  var c = { window: {} }; vm.createContext(c); vm.runInContext(read('data.js'), c);
+  var R = c.window.RIJ, warn = function (t) { console.warn('WARNING paid placement: ' + t); };
+  R.JOBS.forEach(function (j) {
+    if (!j.paid) return;
+    if (['featured', 'package'].indexOf(j.paid) < 0) warn('unknown value "' + j.paid + '" for ' + j.title + ' (' + j.org + ')');
+    if (j.jobOfWeek) warn('job of the week cannot be paid: ' + j.title + ' (' + j.org + ')');
+  });
+  R.ISSUES.forEach(function (i) {
+    var again = i.featured || [];
+    again.forEach(function (u) { if (!R.JOBS.some(function (j) { return j.url === u; })) warn('issue ' + i.date + ' lists an unknown url: ' + u); });
+    var n = R.JOBS.filter(function (j) { return (j.paid && j.issue === i.n && !j.paidFrom) || again.indexOf(j.url) !== -1; }).length;
+    if (n > 3) warn('issue ' + i.date + ' has ' + n + ' paid placements, the limit is 3');
+  });
+})();
+
 var home = renderPage('home'), jobs = renderPage('jobs');
 var cards = (jobs['job-list'].innerHTML.match(/<h3>/g) || []).length;
 if (cards < 5) throw new Error('Too few jobs rendered (' + cards + '), nothing written.');

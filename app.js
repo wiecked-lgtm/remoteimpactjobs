@@ -24,6 +24,7 @@
   var D = { ISSUES: LIVE, JOBS: RAW.JOBS.filter(function (j) { return liveNums.indexOf(j.issue) !== -1 || isExtra(j); }) };
   var page = document.body.getAttribute('data-page');
   var CAT_LABEL = { marketing: 'Marketing', communications: 'Communications', also: 'Also worth a look (hybrid)' };
+  var PAID_CAT = { marketing: 'Marketing', communications: 'Communications', also: 'Hybrid' };
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -42,25 +43,49 @@
 
   /* Data for the job_click event in consent.js (sent only after consent) */
   function issueDate(n) { var i = RAW.ISSUES.filter(function (x) { return x.n === n; })[0]; return i ? i.date : ''; }
+  /* Paid placements (fields described in data.js). "featured" runs until the next issue is live, "package" for 30 days.
+     The deadline ends both earlier, because closed jobs leave /jobs. The job of the week is never a paid placement. */
+  var MAX_PAID_TOP = 5;
+  function issueOf(j) { return RAW.ISSUES.filter(function (i) { return i.n === j.issue; })[0]; }
+  function rebooked(j, i) { return !!i && (i.featured || []).indexOf(j.url) !== -1; }
+  function addDays(iso, n) {
+    var p = iso.split('-'), d = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2] + n));
+    return d.getUTCFullYear() + '-' + ('0' + (d.getUTCMonth() + 1)).slice(-2) + '-' + ('0' + d.getUTCDate()).slice(-2);
+  }
+  function paidStart(j) {
+    if (rebooked(j, latest())) return webFrom(latest());
+    var i = issueOf(j);
+    return j.paidFrom || (i ? webFrom(i) : j.webFrom) || '';
+  }
+  function isPaid(j) {
+    if (j.jobOfWeek) return false;
+    if (rebooked(j, latest())) return true;
+    if (!j.paid || paidStart(j) > today()) return false;
+    if (j.paidUntil) return today() <= j.paidUntil;
+    if (j.paid === 'package') return today() <= addDays(paidStart(j), 29);
+    return !!latest() && j.issue === latest().n;
+  }
   function jobAttrs(j) {
     return ' data-job="1" data-job-org="' + esc(j.org) + '" data-job-title="' + esc(j.title) + '" data-job-category="' + esc(j.category) +
-      '" data-issue-date="' + esc(j.extra ? 'none' : issueDate(j.issue)) + '" data-featured="' + (j.featured ? 'yes' : 'no') + '"';
+      '" data-issue-date="' + esc(j.extra ? 'none' : issueDate(j.issue)) + '" data-featured="' + (isPaid(j) ? 'yes' : 'no') + '"';
   }
   /* Title links to the same URL as "View the role" (same tab behaviour, same job_click data) */
-  function titleLink(j) {
-    return isOpen(j) ? '<a class="job-title" href="' + esc(j.url) + '" target="_blank" rel="noopener"' + jobAttrs(j) + '>' + esc(j.title) + '</a>' : esc(j.title);
+  function titleLink(j, rel) {
+    return isOpen(j) ? '<a class="job-title" href="' + esc(j.url) + '" target="_blank" rel="' + (rel || 'noopener') + '"' + jobAttrs(j) + '>' + esc(j.title) + '</a>' : esc(j.title);
   }
   function card(j, opts) {
     opts = opts || {};
     var closed = !isOpen(j);
     var cls = j.category === 'communications' ? 'cm' : 'mk';
     var tag = opts.showCategory ? '<span class="tag">' + esc(CAT_LABEL[j.category]) + '</span>' : '';
-    return '<div class="job ' + cls + (closed ? ' closed' : '') + '">' + tag +
-      '<h3>' + titleLink(j) + '</h3>' +
+    var rel = opts.paid ? 'sponsored noopener' : 'noopener';
+    if (opts.paid) tag = '<p class="paid-label"><span class="paid-pill">Featured</span> Paid placement</p>';
+    return '<div class="job ' + cls + (opts.paid ? ' paid' : '') + (closed ? ' closed' : '') + '">' + tag +
+      '<h3>' + titleLink(j, rel) + '</h3>' +
       '<p class="org">' + esc(j.org) + ' · ' + esc(j.field) + '</p>' +
-      '<p class="meta">' + esc(j.meta) + (closed ? ' · <span class="closed-label">Closed</span>' : '') + '</p>' +
+      '<p class="meta">' + (opts.paidTop ? esc(PAID_CAT[j.category]) + ' · ' : '') + esc(j.meta) + (closed ? ' · <span class="closed-label">Closed</span>' : '') + '</p>' +
       (j.desc ? '<p>' + esc(j.desc) + '</p>' : '') +
-      (closed ? '' : '<a href="' + esc(j.url) + '" target="_blank" rel="noopener"' + jobAttrs(j) + '>View the role →</a>') +
+      (closed ? '' : '<a href="' + esc(j.url) + '" target="_blank" rel="' + rel + '"' + jobAttrs(j) + '>View the role →</a>') +
       '</div>';
   }
   function jotw(j) {
@@ -73,18 +98,20 @@
       '</section>';
   }
   function alsoItem(j) {
-    return '<li><strong>' + titleLink(j) + '</strong> · ' + esc(j.org) + ' · ' + esc(j.meta) +
-      (isOpen(j) ? ' · <a href="' + esc(j.url) + '" target="_blank" rel="noopener"' + jobAttrs(j) + '>View</a>' : ' · <span class="closed-label">Closed</span>') + '</li>';
+    var pay = isPaid(j), rel = pay ? 'sponsored noopener' : 'noopener';
+    return '<li>' + (pay ? '<span class="paid-label"><span class="paid-pill">Featured</span> Paid placement</span> ' : '') +
+      '<strong>' + titleLink(j, rel) + '</strong> · ' + esc(j.org) + ' · ' + esc(j.meta) +
+      (isOpen(j) ? ' · <a href="' + esc(j.url) + '" target="_blank" rel="' + rel + '"' + jobAttrs(j) + '>View</a>' : ' · <span class="closed-label">Closed</span>') + '</li>';
   }
   function set(id, html) { var el = document.getElementById(id); if (el) el.innerHTML = html; }
 
   /* Home */
   if (page === 'home' && latest()) {
-    var L = latest(), lj = jobsOf(L.n).filter(isOpen);
+    var L = latest(), lj = jobsOf(L.n).filter(function (j) { return isOpen(j) && !isPaid(j); }); /* paid placements are never part of this selection */
     var top = lj.filter(function (j) { return j.jobOfWeek; })
       .concat(lj.filter(function (j) { return !j.jobOfWeek && j.category === 'marketing'; }).slice(0, 2))
       .concat(lj.filter(function (j) { return !j.jobOfWeek && j.category === 'communications'; }).slice(0, 2))
-      .concat(D.JOBS.filter(function (j) { return j.extra && isOpen(j); }));
+      .concat(D.JOBS.filter(function (j) { return j.extra && isOpen(j) && !isPaid(j); }));
     set('top-jobs', top.map(function (j) { return card(j, { showCategory: true }); }).join(''));
   }
 
@@ -144,19 +171,26 @@
       set('job-count', list.length + (list.length === 1 ? ' open job' : ' open jobs'));
       /* Same look as an issue page: one heading per area, then the cards */
       var groups = [['marketing', 'Marketing'], ['communications', 'Communications'], ['also', 'Also worth a look (hybrid)']];
-      var shown = 0, placed = false;
+      var placed = false;
+      /* Paid placements first: newest booking date on top, then the order in data.js (order of booking). At most five,
+         any others stay in their area with the same label. They follow every filter like all other jobs. */
+      var paid = list.filter(isPaid).sort(function (a, b) {
+        return paidStart(a) === paidStart(b) ? RAW.JOBS.indexOf(a) - RAW.JOBS.indexOf(b) : (paidStart(a) < paidStart(b) ? 1 : -1);
+      }).slice(0, MAX_PAID_TOP);
+      var shown = paid.length;
+      var paidHtml = paid.length ? '<div class="issue"><h2>Featured</h2></div>' + paid.map(function (j) { return card(j, { paid: true, paidTop: true }); }).join('') : '';
       var html = groups.map(function (g) {
-        var items = list.filter(function (j) { return j.category === g[0]; });
+        var items = list.filter(function (j) { return j.category === g[0] && paid.indexOf(j) === -1; });
         if (!items.length) return '';
         if (g[0] === 'also') return '<div class="issue"><h2>' + g[1] + '</h2></div><ul class="hybrid">' + items.map(alsoItem).join('') + '</ul>';
         return '<div class="issue"><h2>' + g[1] + '</h2></div>' + items.map(function (j) {
           shown++;
-          var out = card(j);
-          if (!placed && shown === 5 && list.length >= 8) { placed = true; out += INLINE; }
+          var out = card(j, { paid: isPaid(j) });
+          if (!placed && shown >= 5 && list.length >= 8) { placed = true; out += INLINE; }
           return out;
         }).join('');
       }).join('');
-      set('job-list', list.length ? html : '<p class="empty">No jobs found. Change the search or the filters.</p>');
+      set('job-list', list.length ? paidHtml + html : '<p class="empty">No jobs found. Change the search or the filters.</p>');
     }
     ['f-cat', 'f-field', 'f-multi'].forEach(function (id) { document.getElementById(id).addEventListener('change', render); });
     qEl.addEventListener('input', render);
@@ -173,16 +207,20 @@
     document.title = I.title + ' · Remote Impact Jobs';
     var n = I.n, J = RAW.JOBS.filter(function (j) { return j.issue === n; });
     var w = J.filter(function (j) { return j.jobOfWeek; });
-    var mk = J.filter(function (j) { return j.category === 'marketing' && !j.jobOfWeek; });
-    var cm = J.filter(function (j) { return j.category === 'communications' && !j.jobOfWeek; });
-    var al = J.filter(function (j) { return j.category === 'also'; });
+    /* Paid placements of this issue keep their label here for good, the page shows the issue as it was sent */
+    var pd = RAW.JOBS.filter(function (j) { return !j.jobOfWeek && ((j.paid && j.issue === n && !j.paidFrom) || rebooked(j, I)); });
+    var free = function (j) { return !j.jobOfWeek && pd.indexOf(j) === -1; };
+    var mk = J.filter(function (j) { return j.category === 'marketing' && free(j); });
+    var cm = J.filter(function (j) { return j.category === 'communications' && free(j); });
+    var al = J.filter(function (j) { return j.category === 'also' && free(j); });
     /* "Still open from last week": jobs that belong to an earlier issue, shown here by URL (no duplicate entries in JOBS) */
-    var so = (I.stillOpen || []).map(function (u) { return RAW.JOBS.filter(function (j) { return j.url === u; })[0]; }).filter(Boolean);
+    var so = (I.stillOpen || []).map(function (u) { return RAW.JOBS.filter(function (j) { return j.url === u; })[0]; }).filter(function (j) { return j && pd.indexOf(j) === -1; });
     var line = '<img class="divider" src="/assets/dashed-line.png" alt="" aria-hidden="true">';
     set('issue-head', '<p class="eyebrow">Weekly issue</p><h1 class="issue-title">' + esc(I.title) + '</h1><p class="issue-date">' + fmtDate(I.date) + '</p><p class="issue-note">This issue was sent out to subscribers on Tuesday. The jobs are also available on the website.</p>');
     set('issue',
       I.intro +
       w.map(jotw).join('') +
+      (pd.length ? '<h2 id="featured">Featured</h2>' + pd.map(function (j) { return card(j, { paid: true, paidTop: true }); }).join('') : '') +
       (mk.length ? '<h2 id="marketing">Marketing</h2>' + mk.map(function (j) { return card(j); }).join('') : '') +
       (cm.length ? line + '<h2 id="communications">Communications</h2>' + cm.map(function (j) { return card(j); }).join('') : '') +
       (so.length ? line + '<h2>Still open from last week</h2>' + so.map(function (j) { return card(j); }).join('') : '') +

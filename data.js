@@ -7,6 +7,12 @@
   radius: how widely the job is open, used to sort /jobs and for the filter "Hide jobs that are restricted to a specific country".
     1 = remote worldwide or across Europe without a country limit, 2 = several countries or a region (EU, EEA, two countries),
     3 = one country, 4 = UK work permit required. Without a radius the site guesses from "meta" and ukPermit. Set it for every new job.
+  Paid placements (at most three per issue, list them in the order of booking):
+    paid: "featured"  Featured job: highlighted until the next issue is live.
+    paid: "package"   Hiring package: highlighted for 30 days from the issue date.
+    Both end earlier if the deadline passes. Optional: paidUntil: "YYYY-MM-DD" (last highlighted day), paidFrom: "YYYY-MM-DD" (first day).
+    Job from an earlier issue books a new one: add its url to featured: ["https://..."] in the new issue.
+    Never use "paid" on the job of the week, it stays editorial. build-static.js prints a warning if a rule is broken.
   Release: an issue and its jobs appear on the site on "date" (Tuesday) at 00:01 Berlin time, the newsletter follows at 9:00.
   To show it on another day, add webFrom: "YYYY-MM-DD" to the issue (from 00:01 Berlin time).
   Single job outside an issue: no "issue", add extra: true, webFrom: "YYYY-MM-DD" (first day online) and a deadline.
