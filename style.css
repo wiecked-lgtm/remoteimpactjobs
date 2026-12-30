@@ -619,12 +619,12 @@ body[data-page="advertise"] .page-head p { font-size: 1.06rem; margin-top: 16px;
   .hero .head-text, .page-head .wrap:has(.bird) .head-text { display: contents; }
   .hero h1, .hero .claim, .hero .home-signup, .page-head .head-text > p { grid-column: 1 / -1; }
   .hero h1, .hero .bird { grid-row: 1; }
-  .hero .bird { grid-column: 2; justify-self: end; align-self: end; width: 72px; margin-bottom: -12px; }
+  .hero .bird { grid-column: 2; justify-self: end; align-self: end; width: 62px; margin-bottom: -14px; }
   .page-head h1 { grid-column: 1; grid-row: 1; } .page-head .bird { grid-column: 2; grid-row: 1; }
 }
 
 @media (max-width: 380px) {
-  body[data-page="home"] .hero h1, .page-head h1 { font-size: 2.05rem; } .hero .bird { width: 72px; }
+  body[data-page="home"] .hero h1, .page-head h1 { font-size: 2.05rem; }
 }
 @media (max-width: 350px) {
   .hero .bird { display: none; } .topnav .logo img { height: 36px; } .links { gap: 12px; } .links a, .links .nav-support { font-size: .9rem; }
