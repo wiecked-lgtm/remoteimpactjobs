@@ -73,17 +73,33 @@
   function titleLink(j, rel) {
     return isOpen(j) ? '<a class="job-title" href="' + esc(j.url) + '" target="_blank" rel="' + (rel || 'noopener') + '"' + jobAttrs(j) + '>' + esc(j.title) + '</a>' : esc(j.title);
   }
+  /* Home page: meta line as small labels: place, pay, contract, deadline. The " · " stays in the markup for crawlers and is hidden in style-next.css.
+     A deadline within a week turns yellow and shows the days left. */
+  function labelLine(parts) {
+    return '<p class="meta">' + parts.map(function (p) { return '<span class="mp k-' + p[0] + '">' + p[1] + '</span>'; }).join('<span class="ms"> · </span>') + '</p>';
+  }
+  function daysLeft(j) { return Math.round((Date.parse(j.deadline + 'T00:00:00Z') - Date.parse(today() + 'T00:00:00Z')) / 864e5); }
+  function facts(j) {
+    return j.meta.split(' · ').map(function (s, i) {
+      if (/^(deadline|no deadline|open until)/i.test(s)) {
+        var n = j.deadline && isOpen(j) ? daysLeft(j) : 99;
+        return n > 7 ? ['date', esc(s)] : ['date soon', esc(s) + ' · ' + (n < 1 ? 'Last day' : n === 1 ? '1 day to go' : n + ' days to go')];
+      }
+      return [i === 0 ? 'loc' : /[€£$]/.test(s) ? 'pay' : /required|based in/i.test(s) ? 'req' : 'time', esc(s)];
+    });
+  }
   function card(j, opts) {
     opts = opts || {};
     var closed = !isOpen(j);
     var cls = j.category === 'communications' ? 'cm' : 'mk';
-    var tag = opts.showCategory ? '<span class="tag">' + esc(CAT_LABEL[j.category]) + '</span>' : '';
+    var home = opts.showCategory; /* only the home page: area above the title, facts as labels */
+    var tag = home ? '<p class="tag">' + esc(PAID_CAT[j.category]) + (j.jobOfWeek ? ' · Job of the week' : '') + '</p>' : '';
     var rel = opts.paid ? 'sponsored noopener' : 'noopener';
     if (opts.paid) tag = '<p class="paid-label"><span class="paid-pill">Featured</span> Paid placement</p>';
     return '<div class="job ' + cls + (opts.paid ? ' paid' : '') + (closed ? ' closed' : '') + '">' + tag +
       '<h3>' + titleLink(j, rel) + '</h3>' +
       '<p class="org">' + esc(j.org) + ' · ' + esc(j.field) + '</p>' +
-      '<p class="meta">' + (opts.paidTop ? esc(PAID_CAT[j.category]) + ' · ' : '') + esc(j.meta) + (closed ? ' · <span class="closed-label">Closed</span>' : '') + '</p>' +
+      (home ? labelLine(facts(j)) : '<p class="meta">' + (opts.paidTop ? esc(PAID_CAT[j.category]) + ' · ' : '') + esc(j.meta) + (closed ? ' · <span class="closed-label">Closed</span>' : '') + '</p>') +
       (j.desc ? '<p>' + esc(j.desc) + '</p>' : '') +
       (closed ? '' : '<a href="' + esc(j.url) + '" target="_blank" rel="' + rel + '"' + jobAttrs(j) + '>View the role →</a>') +
       '</div>';
@@ -113,6 +129,9 @@
       .concat(lj.filter(function (j) { return !j.jobOfWeek && j.category === 'communications'; }).slice(0, 2))
       .concat(D.JOBS.filter(function (j) { return j.extra && isOpen(j) && !isPaid(j); }));
     set('top-jobs', top.map(function (j) { return card(j, { showCategory: true }); }).join(''));
+    var openNow = D.JOBS.filter(isOpen), inCat = function (c) { return openNow.filter(function (j) { return j.category === c; }).length; };
+    set('n-hero', openNow.length); set('n-head', openNow.length); set('n-end', openNow.length);
+    set('n-mk', inCat('marketing')); set('n-cm', inCat('communications'));
   }
 
   /* Jobs */
@@ -192,6 +211,9 @@
       }).join('');
       set('job-list', list.length ? paidHtml + html : '<p class="empty">No jobs found. Change the search or the filters.</p>');
     }
+    /* The home page links to /jobs?cat=marketing and /jobs?cat=communications: open the list with that area chosen */
+    var wanted = (location.search.match(/[?&]cat=(marketing|communications|also)\b/) || [])[1];
+    if (wanted) document.getElementById('f-cat').value = wanted;
     ['f-cat', 'f-field', 'f-multi'].forEach(function (id) { document.getElementById(id).addEventListener('change', render); });
     qEl.addEventListener('input', render);
     render();
