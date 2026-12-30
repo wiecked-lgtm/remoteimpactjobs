@@ -448,7 +448,7 @@ body[data-page="advertise"] .page-head p { margin-top: 16px; line-height: 1.6; }
 @font-face { font-family: "Fraunces"; font-weight: 100 900; font-style: normal; font-display: swap; src: url("/assets/fonts/fraunces-latin-opsz-normal.woff2") format("woff2"); }
 @font-face { font-family: "Fraunces"; font-weight: 100 900; font-style: italic; font-display: swap; src: url("/assets/fonts/fraunces-latin-opsz-italic.woff2") format("woff2"); }
 @font-face { font-family: "Inter"; font-weight: 100 900; font-style: normal; font-display: swap; src: url("/assets/fonts/inter-latin-wght-normal.woff2") format("woff2"); }
-:root { --serif: "Fraunces", Georgia, serif; --ink: #16211f; --soft: #EEF5F4; --trail: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='16' viewBox='0 0 520 16'%3E%3Cpath d='M0 8 C 87 1.5, 173 1.5, 260 8 S 433 14.5, 520 8' pathLength='522' fill='none' stroke='%23FBD530' stroke-width='2.4' stroke-linecap='round' stroke-dasharray='8 6.5'/%3E%3C/svg%3E"); }
+:root { --serif: "Fraunces", Georgia, serif; --ink: #16211f; --soft: #EEF5F4; }
 html, body { overflow-x: clip; }
 .wrap { max-width: 1104px; }
 h1, h2, .section-title, .issue-title, .adv-row h3, .figures strong { font-family: var(--serif); font-weight: 400; letter-spacing: -.022em; font-variation-settings: "opsz" 96; color: var(--ink); }
@@ -475,20 +475,20 @@ h3 { font-family: "Inter", sans-serif; font-weight: 600; letter-spacing: -.012em
 .btn-teal { background: var(--ink); color: #fff; }
 .btn-teal:hover { background: var(--teal); }
 
-/* page heads: white, headline left, small bird right. Its flight line separates the head from the content.
-   Wide screens: the line runs from the bird to the left edge (.p-l). Phones and pages without a bird: a line along the bottom (::after). */
-.hero, .page-head { background: none; position: relative; overflow: clip; }
+/* page heads: white, thin line below; headline left, small bird right. Its trail always lies behind it and fades out */
+.hero, .page-head { background: none; border-bottom: 1px solid #dfe8e6; position: relative; overflow: clip; }
+.hero .wrap, .page-head .wrap:has(.bird) { position: relative; display: grid; align-items: end; }
+.page-head .wrap:has(.bird) { min-height: 96px; }
+.page-head .wrap:has(.bird) .head-text > p { max-width: min(720px, calc(100vw - 350px)); }
+.bird { position: absolute; right: clamp(40px, 6.5vw, 96px); bottom: 4px; }
+.page-head .bird { right: clamp(60px, 9vw, 130px); bottom: 12px; }
 .bird .p { stroke-width: 2.4px; stroke-dasharray: 8 6.5; }
-.bird .p-r { display: none; }
-.page-head:not(:has(.bird))::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 16px; background: var(--trail) 50% 0 / 520px 16px repeat-x; }
-.hero .wrap, .page-head .wrap:has(.bird) { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 40px; align-items: end; }
 .head-text { min-width: 0; }
-body[data-page="home"] .hero { padding: 42px 0 68px; }
+body[data-page="home"] .hero { padding: 44px 0 46px; }
 body[data-page="home"] .hero h1, .page-head h1 { color: var(--ink); font-size: clamp(2.4rem, 5.1vw, 3.75rem); line-height: 1.04; letter-spacing: -.028em; font-variation-settings: "opsz" 144; margin: 0; max-width: 16.4em; text-wrap: initial; }
 em.fly { font-style: italic; color: var(--teal); }
 body[data-page="home"] .hero .claim { color: var(--muted); font-size: 1.15rem; margin: 20px 0 0; }
-.page-head { padding: 36px 0 58px; }
-.page-head:not(:has(.bird)) { padding-bottom: 46px; }
+.page-head { padding: 36px 0 36px; }
 .page-head p, .page-head .issue-date, .page-head .issue-note { color: var(--muted); max-width: 720px; }
 .page-head .eyebrow { color: var(--teal); text-transform: none; letter-spacing: 0; font-size: 1rem; font-weight: 500; }
 .page-head .issue-title { font-size: clamp(2.2rem, 4.4vw, 3rem); line-height: 1.05; margin: 8px 0 12px; font-variation-settings: "opsz" 144; letter-spacing: -.028em; }
@@ -570,7 +570,7 @@ body[data-page="jobs"] main.wrap > *, body[data-page="issue"] main.wrap > * { ma
 .prose h3 { font-size: 1.1rem; margin: 24px 0 4px; } .prose h3 + p { margin-top: 0; }
 
 /* advertise */
-body[data-page="advertise"] .page-head { padding: 36px 0 58px; }
+body[data-page="advertise"] .page-head { padding: 36px 0 36px; }
 body[data-page="advertise"] .page-head p { font-size: 1.06rem; margin-top: 16px; }
 .adv-figures { margin-top: 0; }
 .adv-figures .adv-card { border: 0; border-bottom: 1px solid var(--line); border-radius: 0; box-shadow: none; padding: 40px 0 34px; }
@@ -597,13 +597,15 @@ body[data-page="advertise"] .page-head p { font-size: 1.06rem; margin-top: 16px;
   .topnav .logo img { height: 42px; } .links { justify-self: end; gap: 18px; } .links a, .links .nav-support { font-size: .95rem; letter-spacing: 0; }
   .foot-cols .logo img { height: 36px; }
   .hero .wrap, .page-head .wrap { column-gap: 14px; }
-  body[data-page="home"] .hero { padding: 28px 0 44px; }
-  .hero::after, .page-head::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 16px; background: var(--trail) 50% 0 / 520px 16px repeat-x; }
-  .bird .p { stroke-width: 2px; } .bird .p-l { display: none; } .bird .p-r { display: inline; }
+  body[data-page="home"] .hero { padding: 28px 0 30px; }
+  .bird .p { stroke-width: 2px; stroke-dasharray: 7 6; }
+  .hero .wrap, .page-head .wrap:has(.bird) { grid-template-columns: minmax(0, 1fr) auto; min-height: 0; }
+  .page-head .wrap:has(.bird) .head-text > p { max-width: none; }
+  .bird, .page-head .bird { position: static; margin-right: 14px; }
   body[data-page="home"] .hero h1, .page-head h1 { font-size: 2.3rem; line-height: 1.06; }
   body[data-page="home"] .hero .claim { font-size: 1.02rem; margin: 18px 0 0; }
-  .hero .bird { width: 92px; } .page-head .bird { width: 72px; align-self: start; margin-top: 6px; }
-  .page-head, .page-head:not(:has(.bird)), body[data-page="advertise"] .page-head { padding: 26px 0 40px; }
+  .hero .bird { width: 92px; } .page-head .bird { width: 72px; align-self: end; margin-bottom: 4px; }
+  .page-head, body[data-page="advertise"] .page-head { padding: 26px 0 28px; }
   .home-signup { margin-top: 16px; } .home-signup .signup-card { flex-direction: row; gap: 14px; padding: 0; } .home-signup .signup-card .btn { padding: 13px 22px; font-size: 1rem; } .home-signup .signup-text { font-size: .92rem; } .home-signup .signup-card .proof { font-size: .82rem; }
   body[data-page="home"] main.wrap { padding-top: 30px; } .nav-cta { display: none; }
   .job, .job.cm { padding: 20px 0 22px; } .job h3, .issue h3 { font-size: 1.16rem; }
@@ -617,12 +619,12 @@ body[data-page="advertise"] .page-head p { font-size: 1.06rem; margin-top: 16px;
   .hero .head-text, .page-head .wrap:has(.bird) .head-text { display: contents; }
   .hero h1, .hero .claim, .hero .home-signup, .page-head .head-text > p { grid-column: 1 / -1; }
   .hero h1, .hero .bird { grid-row: 1; }
-  .hero .bird { grid-column: 2; justify-self: end; align-self: end; width: 72px; margin-bottom: -14px; }
+  .hero .bird { grid-column: 2; justify-self: end; align-self: end; width: 62px; margin-bottom: -14px; }
   .page-head h1 { grid-column: 1; grid-row: 1; } .page-head .bird { grid-column: 2; grid-row: 1; }
 }
 
 @media (max-width: 380px) {
-  body[data-page="home"] .hero h1, .page-head h1 { font-size: 2.05rem; } .hero .bird { width: 72px; }
+  body[data-page="home"] .hero h1, .page-head h1 { font-size: 2.05rem; }
 }
 @media (max-width: 350px) {
   .hero .bird { display: none; } .topnav .logo img { height: 36px; } .links { gap: 12px; } .links a, .links .nav-support { font-size: .9rem; }
