@@ -66,6 +66,17 @@ var homeChanged = save('index.html', fill(read('index.html'), 'top-jobs', home['
 var jobsHtml = fill(read('jobs.html'), 'f-areas', jobs['f-areas'].innerHTML);
 var jobsChanged = save('jobs.html', fill(jobsHtml, 'job-list', jobs['job-list'].innerHTML));
 
+/* Footer year on every page: always the current year in Berlin, so it changes by itself on 1 January */
+(function () {
+  var year = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Berlin', year: 'numeric' }).format(new Date());
+  var files = fs.readdirSync(dir).filter(function (f) { return /\.html$/.test(f); })
+    .concat(fs.readdirSync(path.join(dir, 'issues')).filter(function (f) { return /\.html$/.test(f); }).map(function (f) { return 'issues/' + f; }));
+  files.forEach(function (f) {
+    var old = read(f), neu = old.replace(/© \d{4} Remote Impact Jobs/g, '© ' + year + ' Remote Impact Jobs');
+    if (neu !== old) save(f, neu);
+  });
+})();
+
 /* sitemap.xml: a date only moves when that page's job list has changed */
 var today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Berlin' }).format(new Date());
 var oldMap = fs.existsSync(path.join(dir, 'sitemap.xml')) ? read('sitemap.xml') : '';

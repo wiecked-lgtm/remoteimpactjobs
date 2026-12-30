@@ -1,4 +1,4 @@
-# Writes the current job list into the pages: every night shortly after midnight in Berlin
+# Writes the current job list and the footer year into the pages: every night shortly after midnight in Berlin
 # (two times because of summer and winter time) and after every change to data.js or app.js.
 name: Refresh job list
 on:
@@ -20,7 +20,7 @@ jobs:
       - run: node build-static.js
       - name: Commit if something changed
         run: |
-          git add index.html jobs.html sitemap.xml
+          git add '*.html' sitemap.xml
           git diff --cached --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
