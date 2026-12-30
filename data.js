@@ -2,6 +2,7 @@
   Remote Impact Jobs: all content in one file.
   Weekly update: add the new issue at the TOP of ISSUES and its jobs to JOBS.
   category: "marketing" | "communications" | "also"
+    "also" is only for hybrid jobs tied to one place. Remote jobs, freelance ones too, go into marketing or communications (Stephanie, 30 Dec 2026).
   deadline: "YYYY-MM-DD" (job disappears from /jobs after this day) or null for rolling / no deadline
   ukPermit: true adds "UK work permit required"
   radius: how widely the job is open, used to sort /jobs and for the filter "Hide jobs that are restricted to a specific country".
@@ -42,9 +43,9 @@ window.RIJ = {
     {
       n: 4,
       date: "2026-12-15",
-      title: "20 remote impact jobs in marketing and communications",
+      title: "22 remote impact jobs in marketing and communications",
       intro: `
-        <p><strong>This week: 20 jobs, including 4 in marketing and 16 in communications, plus three more tips worth checking out.</strong></p>`,
+        <p><strong>This week: 22 jobs, including 4 in marketing and 18 in communications, plus one more tip worth checking out.</strong></p>`,
       alsoTitle: "Also worth a look (hybrid)",
       stillOpen: [
         "https://ioce.net/communications-and-storytelling-consultant-2026/",
@@ -297,11 +298,11 @@ window.RIJ = {
       meta: "Remote, UK work permit required · £36,363 to £38,220 full-time · Permanent · Deadline 8 Jan", deadline: "2027-01-08", ukPermit: true,
       desc: "IMIX, a small charity that gives migrants and refugees a voice in the UK media, is looking for someone to run day-to-day media work and deliver training. Regular travel to London is required, ideally within 90 minutes.",
       url: "https://www.charityjob.co.uk/jobs/imix/media-and-communications-lead/1092622" },
-    { issue: 4, category: "also", radius: 2, title: "Social Media Content Creator and Digital Community Engagement Support", org: "Forus", field: "Development and civil society",
-      meta: "Remote, freelance, 2 days a week for 5 months · About €5,000 in total · Consultants based in the EU only · Deadline 4 Jan", deadline: "2027-01-04",
+    { issue: 4, category: "communications", radius: 2, title: "Social Media Content Creator and Digital Community Engagement Support", org: "Forus", field: "Development and civil society",
+      meta: "Remote, freelance, 2 days a week for 5 months · About €5,000 in total · Consultants based in the EU or a country eligible for development aid, not the UK · Deadline 4 Jan", deadline: "2027-01-04",
       url: "https://www.forus-international.org/en/join-us" },
-    { issue: 4, category: "also", radius: 2, title: "Communications Support for Strategic Engagement and Positioning", org: "Forus", field: "Development and civil society",
-      meta: "Freelance, 2.5 to 3 days a week for 6 months · Up to €15,000 in total · Consultants based in the EU only · Deadline 4 Jan", deadline: "2027-01-04",
+    { issue: 4, category: "communications", radius: 2, title: "Communications Support for Strategic Engagement and Positioning", org: "Forus", field: "Development and civil society",
+      meta: "Freelance, 2.5 to 3 days a week for 6 months · Up to €15,000 in total · Consultants based in the EU or a country eligible for development aid, not the UK · Deadline 4 Jan", deadline: "2027-01-04",
       url: "https://www.forus-international.org/en/join-us" },
     { issue: 4, category: "also", radius: 3, title: "Communications Officer", org: "Europäischer Austausch", field: "Education and exchange",
       meta: "Berlin, hybrid · Deadline 5 Jan", deadline: "2027-01-05",
