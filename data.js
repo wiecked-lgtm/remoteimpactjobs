@@ -3,6 +3,10 @@
   Weekly update: add the new issue at the TOP of ISSUES and its jobs to JOBS.
   category: "marketing" | "communications" | "also"
     "also" is only for hybrid jobs tied to one place. Remote jobs, freelance ones too, go into marketing or communications (Stephanie, 30 Dec 2026).
+  meta, pay: only three additions, for jobs open in several countries (Stephanie, 30 Dec 2026):
+    "£66,150 a year in the UK, may vary in other countries"  the amount is for one country only
+    "£45,000 to £90,000 a year, depending on where you live"  pay is adjusted to the place of residence
+    "£37,000 to £40,000 a year, converted to local currency"  same amount, only converted
   deadline: "YYYY-MM-DD" (job disappears from /jobs after this day) or null for rolling / no deadline
   ukPermit: true adds "UK work permit required"
   radius: how widely the job is open, used to sort /jobs and for the filter "Hide jobs that are restricted to a specific country".
@@ -129,7 +133,7 @@ window.RIJ = {
 
   JOBS: [
     { issue: 5, jobOfWeek: true, category: "communications", radius: 1, title: "Advisor, Content & Engagement", org: "Equality Fund", field: "Women’s rights",
-      meta: "Remote, from the country where you live · CA$82,397, adjusted to location · Deadline 3 Jan", deadline: "2027-01-03",
+      meta: "Remote, from the country where you live · From CA$82,397, depending on where you live · Deadline 3 Jan", deadline: "2027-01-03",
       desc: "The Equality Fund, which funds feminist movements worldwide, is looking for someone to run social media and content on policy and finance. Three years’ experience in communications is required.",
       url: "https://equalityfund.bamboohr.com/careers/122" },
     { issue: 5, category: "marketing", radius: 1, title: "Marketing Manager, Events", org: "Climate Collective Foundation", field: "Climate",
@@ -141,7 +145,7 @@ window.RIJ = {
       desc: "Invest in Open Infrastructure, a not-for-profit consultancy specialising in open infrastructure, is looking for someone to work in marketing and communications. Three to five years’ experience and HubSpot are key.",
       url: "https://docs.google.com/document/u/0/d/1HXFBTQJgUOnEq_02UMpMN5e0DFLP_JMNyTn1YF0nFv8/mobilebasic" },
     { issue: 5, category: "marketing", radius: 2, title: "Social Content Producer (Manager)", org: "GiveDirectly", field: "Development cooperation",
-      meta: "Remote in Germany, Poland, Portugal, Spain, Turkey or the UK, 3 hours’ overlap with East Africa time · £66,150 a year (UK) · No deadline", deadline: null,
+      meta: "Remote in Germany, Poland, Portugal, Spain, Turkey or the UK, 3 hours’ overlap with East Africa time · £66,150 a year in the UK, may vary in other countries · No deadline", deadline: null,
       desc: "GiveDirectly, which transfers cash directly to people living in extreme poverty, is looking for someone to produce videos and graphics for its social media channels. The role asks for three to five years’ experience in social content.",
       url: "https://job-boards.greenhouse.io/givedirectly/jobs/4764689005" },
     { issue: 5, category: "marketing", radius: 1, title: "Head of Growth Marketing for Sustainability SaaS", org: "One Click LCA", field: "Climate and software",
@@ -219,19 +223,19 @@ window.RIJ = {
       url: "https://www.bluemarinefoundation.com/position/head-of-communications/" },
 
     { issue: 4, jobOfWeek: true, category: "communications", radius: 1, title: "Associate Director, Communications and Marketing, Europe", org: "Clean Air Task Force", field: "Climate",
-      meta: "Remote in Europe · €108,793 a year (Belgium), other countries by local scale · No deadline", deadline: null,
+      meta: "Remote in Europe · €108,793 a year in Belgium, may vary in other countries · No deadline", deadline: null,
       desc: "The Clean Air Task Force, an international non-profit climate organisation, needs a communications and marketing lead for Europe. Candidates bring seven to ten years of experience and a good grasp of EU policy.",
       url: "https://clean-air-task-force.breezy.hr/p/ff8e6d145fc3-associate-director-communications-and-marketing-europe" },
     { issue: 4, category: "marketing", radius: 1, title: "YouTube Publishing Lead", org: "Astrum (Electrify)", field: "Science communication",
-      meta: "Remote in Europe · £37,000 to £40,000 a year, adjusted to location · No deadline", deadline: null,
+      meta: "Remote in Europe · £37,000 to £40,000 a year, converted to local currency · No deadline", deadline: null,
       desc: "Electrify, a media company that develops creators’ YouTube channels, needs someone to run publishing for its science channel Astrum, from uploads to thumbnails and SEO. Three years’ experience in channel management is key.",
       url: "https://electrify.teamtailor.com/jobs/8796365-youtube-publishing-lead-astrum" },
     { issue: 4, category: "marketing", radius: 2, title: "Senior Director, Emergency Cash Fundraising and GTM", org: "GiveDirectly", field: "Development cooperation",
-      meta: "Remote in many European countries and the UK · £128,400 a year (UK) · No deadline", deadline: null,
+      meta: "Remote in many European countries and the UK · £128,400 a year in the UK, may vary in other countries · No deadline", deadline: null,
       desc: "GiveDirectly, which sends money directly to people living in extreme poverty, needs a senior director for emergency cash fundraising and go-to-market. The focus is on major donors and revenue planning.",
       url: "https://job-boards.greenhouse.io/givedirectly/jobs/4762906005" },
     { issue: 4, category: "marketing", radius: 2, title: "Product Marketing Designer (Contract)", org: "Wikimedia Foundation", field: "Free knowledge",
-      meta: "Remote in selected European countries · US$96,499 to US$148,708 a year (US scale, adjusted by country elsewhere) · No deadline", deadline: null,
+      meta: "Remote in selected European countries · US$96,499 to US$148,708 a year in the US, may vary in other countries · No deadline", deadline: null,
       desc: "At the non-profit behind Wikipedia, design the visuals that promote Wikimedia’s apps. The contract runs for six months from February 2027, 32 hours a week.",
       url: "https://job-boards.greenhouse.io/wikimedia/jobs/8472765?gh_src=5mk52lr01us" },
     { issue: 4, category: "marketing", radius: 3, title: "Fundraising and Movement Building Officer, Team Italy", org: "Sea-Watch", field: "Sea rescue and human rights",
@@ -243,7 +247,7 @@ window.RIJ = {
       desc: "Coordinate the social media channels of Tompkins Conservation, a nature conservation organisation, on a full-time contract until the end of 2027.",
       url: "https://www.idealist.org/en/nonprofit-job/393c8b84ab1b472f9cd7e76824d55be3-social-media-coordinator-tompkins-conservation-ventura" },
     { issue: 4, category: "communications", radius: 1, title: "Social Media and Content Officer", org: "Business and Human Rights Centre", field: "Human rights",
-      meta: "Remote, international · £35,000 to £38,000 a year, adjusted to location · Deadline 3 Jan", deadline: "2027-01-03",
+      meta: "Remote, international · £35,000 to £38,000 a year, depending on where you live · Deadline 2 Jan", deadline: "2027-01-02",
       desc: "Help the Business and Human Rights Centre, the charity that monitors companies’ human rights practices, with social media on LinkedIn, YouTube and Bluesky and with website content. The role asks for five years’ experience.",
       url: "https://bhrrc.bamboohr.com/careers/120" },
     { issue: 4, category: "communications", radius: 1, title: "Communications Manager", org: "Tech Global Institute", field: "Digital rights",
@@ -287,7 +291,7 @@ window.RIJ = {
       desc: "The Centre for Effective Altruism, which supports the effective altruism movement, is hiring several content roles, including web editor. Deep knowledge of the EA community is required.",
       url: "https://jobs.ashbyhq.com/centreforeffectivealtruism/f500ed7b-4ce1-4068-b178-2722a49555c5" },
     { issue: 4, category: "communications", radius: 2, title: "Communications and Editorial Officer", org: "Our World in Data", field: "Research and data",
-      meta: "Remote, UTC−6 to UTC+2 · £41,000 to £56,000 a year (UK), international by agreement · Deadline 3 Jan", deadline: "2027-01-03",
+      meta: "Remote, UTC−6 to UTC+2 · £41,000 to £56,000 a year in the UK, may vary in other countries · Deadline 3 Jan", deadline: "2027-01-03",
       desc: "Our World in Data, a not-for-profit platform for research and data, needs support with social media, newsletters and editorial processes. Entry-level role; experience with social media or newsletters is required.",
       url: "https://ourworldindata.org/were-hiring-a-communications-and-editorial-officer" },
     { issue: 4, category: "communications", radius: 2, title: "Manager, Rapid Response, Strategic Communications", org: "Meliore Foundation (GSCC)", field: "Climate",
@@ -402,7 +406,7 @@ window.RIJ = {
       url: "https://jobs.fao.org/careersection/fao_external/jobdetail.ftl?job=2602397" },
 
     { issue: 2, category: "marketing", radius: 2, title: "Senior Manager, Marketing Strategy & Operations", org: "GiveDirectly", field: "Development cooperation",
-      meta: "Remote in many European countries and the UK · £77,600 a year (UK) · No deadline", deadline: null,
+      meta: "Remote in many European countries and the UK · £77,600 a year in the UK, may vary in other countries · No deadline", deadline: null,
       desc: "Set the marketing strategy for GiveDirectly, an organisation that transfers money directly to people living in extreme poverty. The role involves two to five trips a year.",
       url: "https://job-boards.greenhouse.io/givedirectly/jobs/4746653005" },
     { issue: 2, category: "marketing", radius: 1, title: "Open Source Marketing Specialist (Contractor)", org: "Linux Foundation", field: "Open source",
@@ -422,7 +426,7 @@ window.RIJ = {
       desc: "You will be responsible for institutional fundraising at the energy think tank Ember. The role is remote and requires a work permit in your country of residence.",
       url: "https://ember-energy.org/latest-updates/fundraising-development-director" },
     { issue: 2, category: "marketing", radius: 2, title: "Marketing & Content Associate", org: "Ambitious Impact", field: "Charity",
-      meta: "Remote, overlap with London preferred · £45,000 to £90,000 a year · No deadline", deadline: null,
+      meta: "Remote, overlap with London preferred · £45,000 to £90,000 a year, depending on where you live · No deadline", deadline: null,
       desc: "At Ambitious Impact, a charity dedicated to health and animal welfare, you’ll be in charge of marketing and content. Early applications are encouraged.",
       url: "https://www.ambitiousimpact.com/careers" },
     { issue: 2, category: "marketing", radius: 3, title: "Marketing Coordinator / Projektleitung Marketing (m/w/d)", org: "Animal Equality Germany", field: "Animal welfare",
