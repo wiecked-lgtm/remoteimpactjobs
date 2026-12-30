@@ -62,10 +62,8 @@ var home = renderPage('home'), jobs = renderPage('jobs');
 var cards = (jobs['job-list'].innerHTML.match(/<h3>/g) || []).length;
 if (cards < 5) throw new Error('Too few jobs rendered (' + cards + '), nothing written.');
 
-var homeHtml = fill(read('index.html'), 'top-jobs', home['top-jobs'].innerHTML);
-['n-hero', 'n-head', 'n-end', 'n-mk', 'n-cm'].forEach(function (id) { homeHtml = fill(homeHtml, id, String(home[id].innerHTML)); });
-var homeChanged = save('index.html', homeHtml);
-var jobsHtml = fill(read('jobs.html'), 'job-count', jobs['job-count'].innerHTML);
+var homeChanged = save('index.html', fill(read('index.html'), 'top-jobs', home['top-jobs'].innerHTML));
+var jobsHtml = fill(read('jobs.html'), 'f-areas', jobs['f-areas'].innerHTML);
 var jobsChanged = save('jobs.html', fill(jobsHtml, 'job-list', jobs['job-list'].innerHTML));
 
 /* sitemap.xml: a date only moves when that page's job list has changed */

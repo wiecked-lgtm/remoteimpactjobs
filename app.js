@@ -73,9 +73,9 @@
   function titleLink(j, rel) {
     return isOpen(j) ? '<a class="job-title" href="' + esc(j.url) + '" target="_blank" rel="' + (rel || 'noopener') + '"' + jobAttrs(j) + '>' + esc(j.title) + '</a>' : esc(j.title);
   }
-  /* Home page: meta line as small labels: place, pay, contract, deadline. The " · " stays in the markup for crawlers and is hidden in style-next.css.
+  /* Meta line as small labels: place, pay, contract, deadline. The " · " stays in the markup for crawlers and is hidden in style.css.
      A deadline within a week turns yellow and shows the days left. */
-  function labelLine(parts) {
+  function metaLine(parts) {
     return '<p class="meta">' + parts.map(function (p) { return '<span class="mp k-' + p[0] + '">' + p[1] + '</span>'; }).join('<span class="ms"> · </span>') + '</p>';
   }
   function daysLeft(j) { return Math.round((Date.parse(j.deadline + 'T00:00:00Z') - Date.parse(today() + 'T00:00:00Z')) / 864e5); }
@@ -92,14 +92,13 @@
     opts = opts || {};
     var closed = !isOpen(j);
     var cls = j.category === 'communications' ? 'cm' : 'mk';
-    var home = opts.showCategory; /* only the home page: area above the title, facts as labels */
-    var tag = home ? '<p class="tag">' + esc(PAID_CAT[j.category]) + (j.jobOfWeek ? ' · Job of the week' : '') + '</p>' : '';
+    var tag = opts.showCategory ? '<p class="tag">' + esc(PAID_CAT[j.category]) + (j.jobOfWeek ? ' · Job of the week' : '') + '</p>' : '';
     var rel = opts.paid ? 'sponsored noopener' : 'noopener';
-    if (opts.paid) tag = '<p class="paid-label"><span class="paid-pill">Featured</span> Paid placement</p>';
+    if (opts.paid) tag = '<p class="paid-label"><span class="paid-pill">Featured</span> Paid placement' + (opts.paidTop ? ' · ' + esc(PAID_CAT[j.category]) : '') + '</p>';
     return '<div class="job ' + cls + (opts.paid ? ' paid' : '') + (closed ? ' closed' : '') + '">' + tag +
       '<h3>' + titleLink(j, rel) + '</h3>' +
       '<p class="org">' + esc(j.org) + ' · ' + esc(j.field) + '</p>' +
-      (home ? labelLine(facts(j)) : '<p class="meta">' + (opts.paidTop ? esc(PAID_CAT[j.category]) + ' · ' : '') + esc(j.meta) + (closed ? ' · <span class="closed-label">Closed</span>' : '') + '</p>') +
+      metaLine(facts(j).concat(closed ? [['date', '<span class="closed-label">Closed</span>']] : [])) +
       (j.desc ? '<p>' + esc(j.desc) + '</p>' : '') +
       (closed ? '' : '<a href="' + esc(j.url) + '" target="_blank" rel="' + rel + '"' + jobAttrs(j) + '>View the role →</a>') +
       '</div>';
@@ -108,7 +107,7 @@
     return '<section class="jotw"><p class="eyebrow">Job of the week</p>' +
       '<h3>' + titleLink(j) + '</h3>' +
       '<p class="org">' + esc(j.org) + ' · ' + esc(j.field) + '</p>' +
-      '<p class="meta">' + esc(CAT_LABEL[j.category]) + ' · ' + esc(j.meta) + '</p>' +
+      metaLine([['cat', esc(PAID_CAT[j.category])]].concat(facts(j))) +
       '<p>' + esc(j.desc) + '</p>' +
       (isOpen(j) ? '<a class="btn btn-teal" href="' + esc(j.url) + '" target="_blank" rel="noopener"' + jobAttrs(j) + '>View the role</a>' : '<p class="closed-label">Closed</p>') +
       '</section>';
@@ -129,9 +128,6 @@
       .concat(lj.filter(function (j) { return !j.jobOfWeek && j.category === 'communications'; }).slice(0, 2))
       .concat(D.JOBS.filter(function (j) { return j.extra && isOpen(j) && !isPaid(j); }));
     set('top-jobs', top.map(function (j) { return card(j, { showCategory: true }); }).join(''));
-    var openNow = D.JOBS.filter(isOpen), inCat = function (c) { return openNow.filter(function (j) { return j.category === c; }).length; };
-    set('n-hero', openNow.length); set('n-head', openNow.length); set('n-end', openNow.length);
-    set('n-mk', inCat('marketing')); set('n-cm', inCat('communications'));
   }
 
   /* Jobs */
@@ -177,16 +173,24 @@
     var INLINE = '<div class="inline-signup"><div><p class="is-title">Free job newsletter, every Tuesday.</p></div>' +
       '<a class="btn btn-teal" href="' + SUBSCRIBE + '" target="_blank" rel="noopener" data-location="jobs-list">Subscribe</a></div>';
 
+    /* Area: buttons without numbers (Stephanie, 30 Dec 2026). The choice is kept in the hidden field #f-cat; /jobs?cat=marketing opens with a choice */
+    var AREAS = [['', 'All'], ['marketing', 'Marketing'], ['communications', 'Communications'], ['also', 'Hybrid']];
+    var catEl = document.getElementById('f-cat'), multiBox = document.getElementById('f-multi'), resetEl = document.getElementById('f-reset');
+    var wanted = (location.search.match(/[?&]cat=(marketing|communications|also)\b/) || [])[1];
+    if (wanted) catEl.value = wanted;
     function render() {
-      var catSel = document.getElementById('f-cat'), multiBox = document.getElementById('f-multi');
+      var multi = multiBox.checked, f = fSel.value;
       /* Hybrid jobs are tied to one place, so they cannot be chosen while country-restricted jobs are hidden */
-      var hybridOpt = catSel.querySelector('option[value="also"]');
-      if (hybridOpt) { hybridOpt.disabled = multiBox.checked; if (multiBox.checked && catSel.value === 'also') catSel.value = ''; }
-      var c = catSel.value, f = fSel.value, multi = multiBox.checked;
-      var words = norm(qEl.value).split(' ').filter(Boolean);
+      if (multi && catEl.value === 'also') catEl.value = '';
+      var c = catEl.value, words = norm(qEl.value).split(' ').filter(Boolean);
       var list = open.filter(function (j) {
         return (!c || j.category === c) && (!f || fieldGroup(j.field) === f) && (!multi || radius(j) <= 2) && matches(j, words);
       });
+      set('f-areas', AREAS.map(function (x) {
+        return '<button type="button" data-cat="' + x[0] + '" aria-pressed="' + (c === x[0]) + '"' + (multi && x[0] === 'also' ? ' disabled' : '') + '>' + x[1] + '</button>';
+      }).join(''));
+      resetEl.hidden = !(c || f || multi || words.length);
+      /* Read out by screen readers after a filter change, not shown on the page */
       set('job-count', list.length + (list.length === 1 ? ' open job' : ' open jobs'));
       /* Same look as an issue page: one heading per area, then the cards */
       var groups = [['marketing', 'Marketing'], ['communications', 'Communications'], ['also', 'Also worth a look (hybrid)']];
@@ -201,7 +205,6 @@
       var html = groups.map(function (g) {
         var items = list.filter(function (j) { return j.category === g[0] && paid.indexOf(j) === -1; });
         if (!items.length) return '';
-        if (g[0] === 'also') return '<div class="issue"><h2>' + g[1] + '</h2></div><ul class="hybrid">' + items.map(alsoItem).join('') + '</ul>';
         return '<div class="issue"><h2>' + g[1] + '</h2></div>' + items.map(function (j) {
           shown++;
           var out = card(j, { paid: isPaid(j) });
@@ -211,10 +214,13 @@
       }).join('');
       set('job-list', list.length ? paidHtml + html : '<p class="empty">No jobs found. Change the search or the filters.</p>');
     }
-    /* The home page links to /jobs?cat=marketing and /jobs?cat=communications: open the list with that area chosen */
-    var wanted = (location.search.match(/[?&]cat=(marketing|communications|also)\b/) || [])[1];
-    if (wanted) document.getElementById('f-cat').value = wanted;
-    ['f-cat', 'f-field', 'f-multi'].forEach(function (id) { document.getElementById(id).addEventListener('change', render); });
+    [fSel, multiBox].forEach(function (x) { x.addEventListener('change', render); });
+    document.getElementById('f-areas').addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      catEl.value = b.getAttribute('data-cat'); render();
+      document.querySelector('#f-areas [data-cat="' + catEl.value + '"]').focus();
+    });
+    resetEl.addEventListener('click', function () { catEl.value = fSel.value = qEl.value = ''; multiBox.checked = false; render(); qEl.focus(); });
     qEl.addEventListener('input', render);
     render();
   }
