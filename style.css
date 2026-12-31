@@ -714,3 +714,8 @@ main.wrap.about { max-width: 1104px; margin-left: auto; margin-right: auto; } ht
 #enquiry { scroll-margin-top: 96px; }
 @media (max-width: 960px) { .offers { grid-template-columns: 1fr; } }
 @media (max-width: 620px) { .offers { gap: 16px; } .offers .card { padding: 24px 22px; } }
+/* About as in the Lovable draft */
+.about-lead .lead { font-family: var(--head); font-weight: 450; font-size: clamp(1.28rem, 2.1vw, 1.5rem); line-height: 1.4; letter-spacing: -.014em; }
+.card-label { margin: 0 0 6px; font-size: .92rem; font-weight: 600; color: var(--teal); }
+.card-note { font-size: .95rem; color: var(--muted); }
+.card { border-color: var(--line); }
