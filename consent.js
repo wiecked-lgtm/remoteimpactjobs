@@ -88,7 +88,19 @@
     }
   }, true);
 
+  /* Footer year: changes by itself at midnight Berlin time on 1 January. The nightly run (build-static.js) then writes it into the pages. */
+  function setYear() {
+    try {
+      var y = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Berlin', year: 'numeric' }).format(new Date());
+      document.querySelectorAll('.footer .small').forEach(function (p) {
+        var m = p.textContent.match(/^\s*© (\d{4}) /);
+        if (m && Number(y) > Number(m[1])) p.textContent = p.textContent.replace(m[1], y);
+      });
+    } catch (e) {}
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
+    setYear();
     var c = read();
     if (c === 'granted') loadGA();
     else if (c !== 'denied') showBanner();
