@@ -477,14 +477,16 @@ h3 { font-family: "Inter", sans-serif; font-weight: 600; letter-spacing: 0; }
 
 /* Phone menu: a native disclosure, needs no script */
 .menu { display: none; }
-.menu summary { list-style: none; cursor: pointer; width: 44px; height: 44px; margin: -4px -10px -4px 0; display: grid; place-items: center; }
+.menu summary { list-style: none; cursor: pointer; box-sizing: border-box; width: 40px; height: 40px; margin: 0; border: 1px solid #dfe8e6; border-radius: 50%; display: grid; place-items: center; }
 .menu summary::-webkit-details-marker { display: none; }
-.menu summary:focus-visible { outline: 2px solid var(--teal); border-radius: 8px; }
-.menu summary span, .menu summary span::before, .menu summary span::after { display: block; width: 22px; height: 2px; border-radius: 2px; background: var(--ink); transition: transform .18s ease; }
-.menu summary span { position: relative; } .menu summary span::before, .menu summary span::after { content: ""; position: absolute; left: 0; } .menu summary span::before { top: -7px; } .menu summary span::after { top: 7px; }
-.menu[open] summary span { background: none; } .menu[open] summary span::before { transform: translateY(7px) rotate(45deg); } .menu[open] summary span::after { transform: translateY(-7px) rotate(-45deg); }
-.menu-list { position: absolute; left: 0; right: 0; top: 100%; z-index: 20; background: #fff; border-top: 1px solid #dfe8e6; border-bottom: 1px solid #dfe8e6; padding: 10px 24px 24px; box-shadow: 0 18px 30px rgba(22,33,31,.08); }
-.menu-list a { display: block; padding: 14px 0; font-size: 1.2rem; color: var(--ink); text-decoration: none; border-bottom: 1px solid #eef3f2; }
+.menu summary:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+.menu summary span, .menu summary span::before, .menu summary span::after { display: block; width: 16px; height: 1.6px; border-radius: 2px; background: var(--ink); transition: transform .18s ease; }
+.menu summary span { position: relative; } .menu summary span::before, .menu summary span::after { content: ""; position: absolute; left: 0; } .menu summary span::before { top: -5px; } .menu summary span::after { top: 5px; }
+.menu[open] summary span { background: none; } .menu[open] summary span::before { transform: translateY(5px) rotate(45deg); } .menu[open] summary span::after { transform: translateY(-5px) rotate(-45deg); }
+.menu-list { position: absolute; left: 0; right: 0; top: 100%; z-index: 20; background: #fff; border-top: 1px solid #dfe8e6; border-bottom: 1px solid #dfe8e6; padding: 8px 24px; }
+.menu-list a { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; font-size: 1.125rem; line-height: 1.55; color: var(--ink); text-decoration: none; border-bottom: 1px solid #dfe8e6; }
+.menu-list a:last-child { border-bottom: 0; } .menu-list a::after { content: "\2192"; content: "\2192" / ""; color: var(--muted); }
+.menu-list a.active { color: var(--teal); font-weight: 600; } /* as in the Lovable draft */
 
 /* page heads: white, thin line below; headline left, small bird right. Its trail always lies behind it and fades out */
 .hero, .page-head { background: none; border-bottom: 1px solid #dfe8e6; position: relative; overflow: clip; }
