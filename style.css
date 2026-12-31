@@ -742,6 +742,6 @@ main.wrap.about { max-width: 1104px; margin-left: auto; margin-right: auto; } ht
 @media (min-width: 1024px) {
   .two-cards.wide .card { display: flex; flex-direction: column; align-items: flex-start; position: relative; }
   .two-cards.wide .card > p { margin-top: 0; } .two-cards.wide .card > .card-note { margin-top: auto; }
-  .two-cards.wide .card > img { position: absolute; top: 26px; right: 30px; margin: 0; }
+  .two-cards.wide .card > img { position: absolute; bottom: 28px; right: 32px; width: 84px; margin: 0; }
   .two-cards.wide .card > h2 { margin-top: 0; }
 }
