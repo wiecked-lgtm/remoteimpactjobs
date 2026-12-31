@@ -744,3 +744,14 @@ main.wrap.about { max-width: 1104px; margin-left: auto; margin-right: auto; } ht
   .two-cards.wide .card > p { margin-top: 0; } .two-cards.wide .card > .card-note { margin-top: auto; }
   .two-cards.wide .card > h2 { margin-top: 0; }
 }
+
+/* Advertise: samples in the Featured job and Sponsor slot cards (31.12.2026) */
+.offers .card { display: flex; flex-direction: column; }
+.offers .ad-sample { margin-top: auto; padding-top: 22px; }
+.offers .ad-sample p { margin: 0; }
+.offers .ad-sample .ad-sample-cap { margin-bottom: 8px; font-size: .92rem; color: var(--muted); }
+.ad-sample-box { background: var(--soft); border-radius: 14px; padding: 16px 20px 18px; font-size: .95rem; line-height: 1.5; }
+.offers .ad-sample .ad-sample-tag { width: fit-content; margin-bottom: 8px; padding: 1px 10px; border: 1px solid #cfdedb; border-radius: 100px; background: #fff; font-size: .8rem; font-weight: 500; color: var(--teal-dark); }
+.offers .ad-sample .ad-sample-head { font-weight: 600; font-size: 1.06rem; color: var(--ink); }
+.offers .ad-sample .ad-sample-org { color: var(--teal); font-weight: 500; }
+.offers .ad-sample .ad-sample-link { width: fit-content; margin-top: 2px; font-weight: 500; color: var(--teal); border-bottom: 2px solid var(--yellow); }
