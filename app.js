@@ -92,7 +92,7 @@
     opts = opts || {};
     var closed = !isOpen(j);
     var cls = j.category === 'communications' ? 'cm' : 'mk';
-    var tag = opts.showCategory ? '<p class="tag">' + esc(PAID_CAT[j.category]) + (j.jobOfWeek ? ' · Job of the week' : '') + '</p>' : '';
+    var tag = opts.showCategory ? '<p class="tag">' + esc(PAID_CAT[j.category]) + (j.jobOfWeek ? ' <span class="jw">· Job of the week</span>' : '') + '</p>' : '';
     var rel = opts.paid ? 'sponsored noopener' : 'noopener';
     if (opts.paid) tag = '<p class="paid-label"><span class="paid-pill">Featured</span> Paid placement' + (opts.paidTop ? ' · ' + esc(PAID_CAT[j.category]) : '') + '</p>';
     return '<div class="job ' + cls + (opts.paid ? ' paid' : '') + (closed ? ' closed' : '') + '">' + tag +
