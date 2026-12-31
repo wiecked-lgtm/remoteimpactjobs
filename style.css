@@ -549,6 +549,10 @@ body[data-page="home"] main.wrap { padding-top: 40px; }
 .footer .btn { margin: 0; background: none; border: 1.5px solid var(--ink); color: var(--ink); padding: 10px 20px; }
 .footer .btn:hover { background: var(--ink); color: #fff; }
 .footer .small { color: var(--muted); margin: 40px 0 0; }
+.foot-cols li, .footer .btn { white-space: nowrap; }
+/* Footer on smaller screens as in the Lovable draft: logo on top, links in two columns, button below. One column on phones */
+@media (max-width: 1099px) { .footer .foot-cols { grid-template-columns: 1fr 1fr; gap: 32px; } .foot-cols > .logo { grid-column: 1 / -1; } .foot-cols > * { justify-self: start; } .foot-cols .logo img { height: 36px; } }
+@media (max-width: 639px) { .footer .foot-cols { grid-template-columns: 1fr; } .foot-cols .logo img { height: auto; width: 100%; max-width: 312px; } }
 
 /* jobs and issue pages */
 body:not([data-page="home"]) main.wrap { padding-top: 30px; }
@@ -585,14 +589,11 @@ body[data-page="advertise"] .page-head p { font-size: 1.06rem; margin-top: 16px;
 @media (max-width: 960px) { body[data-page="home"] .hero .claim { max-width: 27em; } } /* keeps clear of the bird */
 @media (max-width: 900px) {
   .bird { width: 138px; } .page-head .bird { width: 104px; }
-  .foot-cols .logo img { height: 40px; }
-.footer .foot-cols { grid-template-columns: 1fr 1.25fr; gap: 28px 24px; } .foot-cols > :first-child, .foot-cols > :last-child { grid-column: 1 / -1; justify-self: start; }
 }
 @media (max-width: 620px) {
   .wrap { padding-left: 24px; padding-right: 24px; }
   .nav-inner { grid-template-columns: 1fr auto auto; gap: 14px; padding-top: 14px; padding-bottom: 14px; } .nav-cta { padding: 9px 16px; font-size: .92rem; }
   .topnav .logo img { height: 38px; } .links { display: none; } .menu { display: block; }
-  .foot-cols .logo img { height: auto; width: 100%; max-width: 312px; }
   body[data-page="home"] .hero { padding: 42px 0 40px; }
   .bird .p { stroke-width: 2px; stroke-dasharray: 7 6; }
   .page-head .wrap:has(.bird) { display: block; min-height: 0; }
