@@ -587,7 +587,7 @@ body[data-page="advertise"] .page-head p { font-size: 1.06rem; margin-top: 16px;
 .adv-sec .adv-card { background: var(--yellow); border: 0; box-shadow: none; border-radius: 22px; padding: 36px; }
 .adv-sec .adv-card .small, .adv-sec .adv-card a:not(.btn) { color: var(--ink); text-decoration-color: currentColor; }
 
-@media (max-width: 960px) { body[data-page="home"] .hero .claim { max-width: 27em; } } /* keeps clear of the bird */
+@media (max-width: 1240px) { body[data-page="home"] .hero .claim { max-width: 27em; } } /* keeps clear of the bird */
 @media (max-width: 900px) {
   .bird { width: 138px; } .page-head .bird { width: 104px; }
 }
@@ -737,7 +737,7 @@ main.wrap.about { max-width: 1104px; margin-left: auto; margin-right: auto; } ht
   .page-head:has(.bird) h1 { font-size: clamp(1.9rem, 9.2vw, 2.6rem); } /* leaves room for the bird */
   body[data-page="advertise"] .page-head .wrap:has(.bird) .head-text { padding-right: 0; } /* here the bird sits beside the button */
 }
-@media (max-width: 349px) { .page-head .bird { display: none; } .page-head .wrap:has(.bird) .head-text { padding-right: 0; } }
+@media (max-width: 355px) { .hero .bird, .page-head .bird { display: none; } .page-head .wrap:has(.bird) .head-text { padding-right: 0; } }
 /* About: two cards side by side, small print above the button in both, headings and buttons on one line */
 @media (min-width: 1024px) {
   .two-cards.wide .card { display: flex; flex-direction: column; align-items: flex-start; position: relative; }
