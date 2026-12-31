@@ -707,7 +707,9 @@ main.wrap.about { max-width: 1104px; margin-left: auto; margin-right: auto; } ht
 .dots { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 11px; font-size: 1rem; line-height: 1.55; }
 .dots li { position: relative; margin: 0; padding-left: 18px; }
 .dots li::before { content: ""; position: absolute; left: 0; top: .6em; width: 7px; height: 7px; border-radius: 50%; background: var(--yellow); }
-.adv-pair .dots { gap: 14px; margin-top: 0; font-size: inherit; }
+.steps { list-style: none; counter-reset: s; margin: 18px 0 0; padding: 0; display: grid; gap: 14px; }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 14px; margin: 0; }
+.steps li::before { content: counter(s); width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--yellow); color: var(--ink); font-size: .9rem; font-weight: 600; line-height: 1; }
 #enquiry { scroll-margin-top: 96px; }
 @media (max-width: 1023px) { .offers { grid-template-columns: 1fr; } }
 @media (max-width: 639px) { .offers { gap: 16px; } .offers .card { padding: 24px 22px; } }
