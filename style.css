@@ -480,7 +480,7 @@ h3 { font-family: "Inter", sans-serif; font-weight: 600; letter-spacing: 0; }
 .menu summary { list-style: none; cursor: pointer; box-sizing: border-box; width: 40px; height: 40px; margin: 0; border: 1px solid #dfe8e6; border-radius: 50%; display: grid; place-items: center; }
 .menu summary::-webkit-details-marker { display: none; }
 .menu summary:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
-.menu summary span, .menu summary span::before, .menu summary span::after { display: block; width: 16px; height: 1.6px; border-radius: 2px; background: var(--ink); transition: transform .18s ease; }
+.menu summary span, .menu summary span::before, .menu summary span::after { display: block; width: 16px; height: 1.6px; border-radius: 2px; background: var(--ink); }
 .menu summary span { position: relative; } .menu summary span::before, .menu summary span::after { content: ""; position: absolute; left: 0; } .menu summary span::before { top: -5px; } .menu summary span::after { top: 5px; }
 .menu[open] summary span { background: none; } .menu[open] summary span::before { transform: translateY(5px) rotate(45deg); } .menu[open] summary span::after { transform: translateY(-5px) rotate(-45deg); }
 .menu-list { position: absolute; left: 0; right: 0; top: 100%; z-index: 20; background: #fff; border-top: 1px solid #dfe8e6; border-bottom: 1px solid #dfe8e6; padding: 8px 24px; }
