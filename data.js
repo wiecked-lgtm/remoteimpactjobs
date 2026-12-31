@@ -33,7 +33,7 @@ window.RIJ = {
       intro: `
         <p><strong>This week: 20 jobs, including 7 in marketing and 13 in communications, plus three more tips worth checking out.</strong></p>
         <p>There is no issue on 29 December. The next one arrives on 5 January 2027. Many application deadlines run until mid-January, so you can apply in your own time over the holidays.</p>
-        <p>This newsletter now has over 4,900 readers. Thank you for being part of it. I wish you a lovely and peaceful festive season.</p>`,
+        <p>This newsletter now has over 4,500 readers. Thank you for being part of it. I wish you a lovely and peaceful festive season.</p>`,
       alsoTitle: "Also worth a look (hybrid)",
       stillOpen: [
         "https://ourworldindata.org/were-hiring-a-communications-and-editorial-officer",
