@@ -478,7 +478,7 @@ h3 { font-family: "Inter", sans-serif; font-weight: 600; letter-spacing: 0; }
 /* Phone menu: a native disclosure, needs no script */
 .menu { display: none; }
 .menu summary { list-style: none; cursor: pointer; box-sizing: border-box; width: 40px; height: 40px; margin: 0; border: 1px solid #dfe8e6; border-radius: 50%; display: grid; place-items: center; }
-.menu summary::-webkit-details-marker { display: none; }
+.menu summary::-webkit-details-marker { display: none; } .menu-open body { cursor: pointer; }
 .menu summary:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
 .menu summary span, .menu summary span::before, .menu summary span::after { display: block; width: 16px; height: 1.6px; border-radius: 2px; background: var(--ink); }
 .menu summary span { position: relative; } .menu summary span::before, .menu summary span::after { content: ""; position: absolute; left: 0; } .menu summary span::before { top: -5px; } .menu summary span::after { top: 5px; }

@@ -106,3 +106,21 @@
     else if (c !== 'denied') showBanner();
   });
 })();
+
+/* Phone menu: a tap outside or Escape closes it. The tap only closes the menu, it does not open a link underneath. */
+(function () {
+  var menu = document.querySelector('.menu');
+  if (!menu) return;
+  var bar = menu.closest('.topnav') || menu;
+  /* iOS only reports taps on plain text when the page has a pointer cursor */
+  menu.addEventListener('toggle', function () { document.documentElement.classList.toggle('menu-open', menu.open); });
+  /* on window, so that it runs before the click tracking above */
+  window.addEventListener('click', function (e) {
+    if (!menu.open || menu.contains(e.target)) return;
+    if (!bar.contains(e.target)) { e.preventDefault(); e.stopPropagation(); }
+    menu.open = false;
+  }, true);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); }
+  });
+})();
