@@ -755,3 +755,19 @@ main.wrap.about { max-width: 1104px; margin-left: auto; margin-right: auto; } ht
 .offers .ad-sample .ad-sample-head { font-weight: 600; font-size: 1.06rem; color: var(--ink); }
 .offers .ad-sample .ad-sample-org { color: var(--teal); font-weight: 500; }
 .offers .ad-sample .ad-sample-link { width: fit-content; margin-top: 2px; font-weight: 500; color: var(--teal); border-bottom: 2px solid var(--yellow); }
+
+/* Job boards compared (1.1.2027) */
+.guide .lead { font-family: var(--head); font-weight: 450; font-size: clamp(1.22rem, 2vw, 1.4rem); line-height: 1.45; letter-spacing: -.012em; margin: 0; max-width: 860px; }
+html body main.wrap.guide > p, html body main.wrap.guide > .lead { max-width: 860px; } .guide .guide-note { margin: 16px 0 0; color: var(--muted); }
+.guide .faq-title + p { margin-top: 18px; }
+.guide-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 1rem; line-height: 1.5; }
+.guide-table th, .guide-table td { padding: 16px 24px 16px 0; border-bottom: 1px solid var(--line); vertical-align: top; font-weight: 400; }
+.guide-table thead th { font-size: .92rem; font-weight: 600; color: var(--muted); padding: 14px 24px 10px 0; } .guide-table tbody th { font-weight: 600; }
+.guide-table.boards tbody th { width: 19%; } .guide-table.boards td { width: 27%; }
+.guide-tip { margin-top: 56px; } .guide .guide-more { margin: 40px 0 0; }
+@media (max-width: 767px) {
+  .guide-table.boards thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .guide-table.boards, .guide-table.boards tbody, .guide-table.boards tr, .guide-table.boards tbody th, .guide-table.boards td { display: block; width: auto; border: 0; padding: 0; }
+  .guide-table.boards tr { border-bottom: 1px solid var(--line); padding: 20px 0; } .guide-table.boards tbody th { font-size: 1.16rem; }
+  .guide-table.boards td { margin-top: 10px; } .guide-table.boards td::before { content: attr(data-l); display: block; font-size: .88rem; font-weight: 500; color: var(--muted); }
+}

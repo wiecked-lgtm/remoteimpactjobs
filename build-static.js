@@ -84,7 +84,7 @@ function lastmod(url, changed) {
   var m = oldMap.split('<loc>' + url + '</loc><lastmod>')[1];
   return changed || !m ? today : m.slice(0, 10);
 }
-var urls = [['/', homeChanged], ['/jobs', jobsChanged], ['/about', false], ['/advertise', false]].map(function (u) {
+var urls = [['/', homeChanged], ['/jobs', jobsChanged], ['/about', false], ['/advertise', false], ['/where-to-find-remote-impact-jobs-in-europe', false]].map(function (u) {
   var loc = SITE + u[0];
   return '  <url><loc>' + loc + '</loc><lastmod>' + lastmod(loc, u[1]) + '</lastmod></url>';
 });
